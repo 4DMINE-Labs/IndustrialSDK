@@ -1,0 +1,6 @@
+Industrial UI Community Preview 1 | Windows x64
+4DMINE 자체 테마 코드, 공개 API 및 MIT 예제가 포함됩니다.
+Microsoft Visual C++ 런타임 일부가 정적으로 연결되며 MfcTheme.exe에는 MFC가 정적으로 연결됩니다.
+Windows 시스템 DLL은 패키지에 포함하지 않습니다.
+BlazeNN, ONNX, ZXing, MFC DLL 및 전체 Industrial UI 라이브러리는 배포하지 않습니다.
+이 목록은 이 프리뷰 패키지에 한정됩니다.

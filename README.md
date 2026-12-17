@@ -6,11 +6,17 @@ Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현
 
 **AI 개발 에이전트와 함께 쓸 수 있도록 설계했습니다.** Community Preview는 API 목록과 실행 가능한 예제를 제공해, 생성된 코드가 실제 SDK와 맞는지 확인할 수 있습니다.
 
+**[Community Preview 1 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.1/downloads/4DMINE-IndustrialUI-0.1.68-preview.1-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.1-win-x64.zip.sha256)
+
+ZIP 전체를 풀고 **`bin/CommunityGallery.exe`** 를 실행하세요. Visual Studio 없이 테마 9종과 버튼 상태별 색상을 비교할 수 있습니다. 숫자 1~9로 테마를 선택하고 F1로 Win32, F2로 MFC 예제를 열어 보세요.
+
+> 아래 이미지는 전체 제품의 개발 화면입니다. Community 갤러리에는 테마와 버튼 색상 예제만 포함됩니다. 도킹, 그리드, 차트, Vision 기능은 포함되지 않습니다.
+
 [![Industrial UI 컴포넌트 갤러리 — 기본 컨트롤, 데이터 그리드, MFC 도킹, 이벤트 로그, 실시간 차트, 히트맵](images/gallery.png)](images/gallery.png)
 
 **[개발 로드맵](#roadmap)　·　[MFC 화면 개선](#mfc)　·　[AI 개발 가이드](#ai)　·　[테마 9종 비교](#themes)　·　[Win32 예제](examples/preview.c)　·　[릴리스](https://github.com/4DMINE-Labs/IndustrialSDK/releases)**
 
-**현재 상태**　갤러리와 Win32 예제 코드를 공개했습니다. Community Preview 1은 Windows x64에서 내부 검증을 마쳤으며, SDK ZIP은 공개 준비 중입니다.
+**직접 연결하기**　[공개 선언 헤더](include/MineUI.h)를 포함하고 `lib/MineUI.lib`를 링크한 뒤 `bin/MineUI.dll`을 실행 파일 옆에 두세요. [C 콘솔](examples/01_HelloWorld/main.c)과 [MFC 대화상자](examples/02_MFC_Theme/main.cpp) 예제에서 사용법을 확인할 수 있습니다.
 
 <a id="mfc"></a>
 ## 기존 MFC 프로젝트에서 시작하세요
@@ -55,7 +61,7 @@ Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 �
 
 > 테마가 바뀔 때 버튼 색상이 어떻게 결정되는지 설명해 줘. `MineGetButtonV1`을 호출하는 부분을 찾아 기본·호버·누름·비활성 상태의 플래그를 표로 정리해 줘.
 
-**배포 예정인 Community Preview ZIP**에는 코드 작성부터 검증까지 이어지는 자료가 들어 있습니다.
+**Community Preview ZIP**에는 코드 작성부터 검증까지 이어지는 자료가 들어 있습니다.
 
 | 작업 | SDK에서 확인할 자료 |
 |:---|:---|
@@ -78,7 +84,7 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 
 ### 예제 실행
 
-[Win32 예제 코드](examples/preview.c)는 지금 확인할 수 있습니다. **실행에 필요한 SDK ZIP은 아직 공개 전입니다.** 배포가 시작되면 [Releases](https://github.com/4DMINE-Labs/IndustrialSDK/releases)에서 ZIP을 내려받아 압축을 풀고 Windows x64에서 `bin/preview.exe`를 실행하세요. 좌우 방향키로 테마를 바꿀 수 있습니다.
+**예제 다시 빌드하기**　Windows SDK가 설치된 Visual Studio x64 Native Tools 명령 프롬프트에서 압축을 푼 폴더 또는 저장소 루트로 이동하세요. `examples\build.cmd`로 C 콘솔과 Win32 예제를 빌드합니다. MFC 구성 요소가 설치되어 있다면 `examples\build.cmd --mfc`로 MFC 예제까지 빌드할 수 있습니다. 검증 환경은 MSVC v143 x64 Release입니다.
 
 <a id="roadmap"></a>
 ## 개발 로드맵
@@ -87,7 +93,7 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 
 | 상태 | 범위 | 확인할 수 있는 내용 |
 |:---|:---|:---|
-| **공개** | GitHub | [Win32 예제 소스](examples/preview.c), MIT 라이선스, 실제 UI 화면 7장과 [테마 비교표](#themes) |
+| **공개** | Phase 0.3.1 · Community Preview 1 | Windows x64 DLL·LIB, 선언 헤더, Community 갤러리와 C·Win32·MFC 실행 파일 및 MIT 예제 소스 |
 | **내부 검증 완료** | Community Preview 1 | 테마 9종, 버튼 상태 조합 576개, C API 3개, C11·C++14 예제, AI용 API 색인과 DLL 내보내기 목록 대조 |
 | **개발 완료** | Phase 0.3 · API 메타데이터 자동 생성 | 빌드할 때 공개 C 헤더에서 함수와 인자, 구조체 배치, 플래그를 추출해 AI용 색인을 만듭니다. Windows x64에서 컴파일러와 DLL로 검증했습니다. |
 | **시연** | Industrial UI v0.1.68 | MFC 컨트롤과 도킹, 데이터 그리드, 실시간 차트, SPC 관리도, 히트맵·등고선·3D 표면. 이 기능들은 첫 무료 ZIP에 포함되지 않습니다. |
@@ -96,7 +102,6 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 
 | 단계 | 개발 목표 | 개발자가 할 수 있는 일 |
 |:---|:---|:---|
-| **첫 배포 준비** | Community Preview 1 · Windows x64 | [Releases](https://github.com/4DMINE-Labs/IndustrialSDK/releases)에서 헤더·LIB·DLL과 예제를 받아 기존 MFC 버튼에 테마 색상을 적용합니다. |
 | **Phase 0.4** | SDK 명령줄 도구와 프로젝트 생성기 | 샘플 프로젝트를 생성하고 빌드와 실행 검사를 명령줄에서 반복합니다. |
 | **Phase 0.5** | AI 에이전트용 작업 지침과 MCP 연동 | 에이전트에서 지원 기능을 검색하고 예제를 찾아 생성한 코드를 검증합니다. |
 | **Phase 1** | 공통 기반과 모듈 구조 정비 | 기존 MFC 프로젝트에 필요한 모듈을 선택하고 의존성과 호환 범위를 확인합니다. |
