@@ -77,6 +77,14 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
+### Ribbon customization · Development preview
+
+In the internal galleries, press **F9** or choose **Settings → Customize** to reorder tabs, groups and commands, pin shortcuts to Quick Access, and choose the opening tab. **Apply once** changes the current window. **Save and apply** restores the layout the next time you open that gallery.
+
+Native, custom and overlay ribbons keep separate per-user layouts. The overlay also remembers its position and opacity. Inspection settings and measurements stay out of these files. This editor is outside the Community Preview 4 download.
+
+![Ribbon editor with tabs, groups, commands and Quick Access lists](images/ribbon-layout.png)
+
 ### Overlay ribbon · Development preview
 
 Move the ribbon over the simulated height map without resizing the scan. Drag the dotted grip, use the pin to collapse the ribbon when the pointer leaves, or hold **Ctrl** and scroll over it to adjust background opacity. **F8** hides the ribbon so you can inspect the samples beneath it.
@@ -114,6 +122,7 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.12 | Ribbon customization, per-user layout files, automatic restore and factory defaults. |
 | Internal · Phase 0.3.11 | Movable overlay ribbon with adjustable opacity, automatic collapse and shared inspection commands. |
 | Internal · Phase 0.3.10 | Native MFC and custom ribbon galleries for simulated surface inspection, with linked height maps, line profiles and tolerance checks. |
 | Internal · Phase 0.3.9 | Native and custom ribbons share input validation and command state. The custom layout supports one to three rows per column. |
