@@ -77,6 +77,14 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
+### Responsive ribbons · Development preview
+
+Narrow the inspection window and watch the processing tools fold into a group button. Open it to reach the commands, or use **•••** on smaller screens. Widen the window to restore the layout.
+
+![Custom ribbon with acquisition and camera controls beside collapsed groups](images/ribbon-responsive.png)
+
+The host sets group priorities across native, custom and overlay ribbons. MFC handles native panel sizing. Custom and overlay ribbons use the available width and display scale to fit whole groups. This internal preview is outside the Community Preview 4 download.
+
 ### Ribbon KeyTips · Development preview
 
 Tap **Alt** to see the keys for tabs and Quick Access in the native, custom and overlay galleries. In the default layout, press **Alt → I → A → S** in sequence to start a simulated inspection. Press **Alt → 2** to stop it.
@@ -140,6 +148,7 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.16 | Responsive ribbon layout, priority-based group collapse and popup menus. |
 | Internal · Phase 0.3.15 | Navigate the ribbon with Alt, edit field values and customize access keys per profile. |
 | Internal · Phase 0.3.14 | Search ribbon commands by name or location and run them from the keyboard. |
 | Internal · Phase 0.3.13 | Create, rename and delete tabs and groups, drag to reorder, and switch between named profiles. |
