@@ -8,7 +8,9 @@ Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현
 
 [![Industrial UI 컴포넌트 갤러리 — 기본 컨트롤, 데이터 그리드, MFC 도킹, 이벤트 로그, 실시간 차트, 히트맵](images/gallery.png)](images/gallery.png)
 
-**[MFC 화면 개선](#mfc)　·　[AI 개발 가이드](#ai)　·　[테마 9종 비교](#themes)　·　[Win32 예제](examples/preview.c)　·　[릴리스](https://github.com/4DMINE-Labs/IndustrialSDK/releases)**
+**[개발 로드맵](#roadmap)　·　[MFC 화면 개선](#mfc)　·　[AI 개발 가이드](#ai)　·　[테마 9종 비교](#themes)　·　[Win32 예제](examples/preview.c)　·　[릴리스](https://github.com/4DMINE-Labs/IndustrialSDK/releases)**
+
+**현재 상태**　갤러리와 Win32 예제 코드를 공개했습니다. Community Preview 1은 Windows x64에서 내부 검증을 마쳤으며, SDK ZIP은 공개 준비 중입니다.
 
 <a id="mfc"></a>
 ## 기존 MFC 프로젝트에서 시작하세요
@@ -78,7 +80,32 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 
 [Win32 예제 코드](examples/preview.c)는 지금 확인할 수 있습니다. **실행에 필요한 SDK ZIP은 아직 공개 전입니다.** 배포가 시작되면 [Releases](https://github.com/4DMINE-Labs/IndustrialSDK/releases)에서 ZIP을 내려받아 압축을 풀고 Windows x64에서 `bin/preview.exe`를 실행하세요. 좌우 방향키로 테마를 바꿀 수 있습니다.
 
-### 사용 조건과 문의
+<a id="roadmap"></a>
+## 개발 로드맵
+
+### 지금 어디까지 왔나요?
+
+| 상태 | 범위 | 확인할 수 있는 내용 |
+|:---|:---|:---|
+| **공개** | GitHub | [Win32 예제 소스](examples/preview.c), MIT 라이선스, 실제 UI 화면 7장과 [테마 비교표](#themes) |
+| **내부 검증 완료** | Community Preview 1 | 테마 9종, 버튼 상태 조합 576개, C API 3개, C11·C++14 예제, AI용 API 색인과 DLL 내보내기 목록 대조 |
+| **시연** | Industrial UI v0.1.68 | MFC 컨트롤과 도킹, 데이터 그리드, 실시간 차트, SPC 관리도, 히트맵·등고선·3D 표면. 이 기능들은 첫 무료 ZIP에 포함되지 않습니다. |
+
+### 다음에 무엇이 달라지나요?
+
+| 단계 | 개발 목표 | 개발자가 할 수 있는 일 |
+|:---|:---|:---|
+| **첫 배포 준비** | Community Preview 1 · Windows x64 | [Releases](https://github.com/4DMINE-Labs/IndustrialSDK/releases)에서 헤더·LIB·DLL과 예제를 받아 기존 MFC 버튼에 테마 색상을 적용합니다. |
+| **Phase 0.3** | API 메타데이터 자동 생성 | SDK 버전에 맞는 함수와 매개변수를 AI 개발 도구에서 찾고, 문서와 실제 선언의 차이를 확인합니다. |
+| **Phase 0.4** | SDK 명령줄 도구와 프로젝트 생성기 | 샘플 프로젝트를 생성하고 빌드와 실행 검사를 명령줄에서 반복합니다. |
+| **Phase 0.5** | AI 에이전트용 작업 지침과 MCP 연동 | 에이전트에서 지원 기능을 검색하고 예제를 찾아 생성한 코드를 검증합니다. |
+| **Phase 1** | 공통 기반과 모듈 구조 정비 | 기존 MFC 프로젝트에 필요한 모듈을 선택하고 의존성과 호환 범위를 확인합니다. |
+
+**MFC 지원 확대 후보**는 기존 대화상자의 버튼·입력창·콤보박스에 테마를 연결하는 예제, 도킹·데이터 그리드의 단계별 도입 가이드, Visual Studio 버전별 호환성 검증입니다.
+
+Phase 번호는 개발 단계입니다. 출시일과 무료·상용 기능 구분은 각 릴리스에서 확정합니다. 우선 지원이 필요한 컨트롤이나 Visual Studio 버전이 있다면 [Issues](https://github.com/4DMINE-Labs/IndustrialSDK/issues)에 알려 주세요.
+
+## 사용 조건과 문의
 
 - [MIT 라이선스](examples/LICENSE)는 `examples/`의 소스와 빌드 스크립트에 적용됩니다.
 - SDK는 개인의 비상업적 사용과 기업 내부 평가에 무료입니다. 상업적 개발, 사내 운영과 장비 납품은 별도 계약이 필요합니다. 배포본의 `LICENSE.txt`에서 세부 조건을 확인하세요.
