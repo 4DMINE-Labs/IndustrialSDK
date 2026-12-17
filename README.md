@@ -77,11 +77,17 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
+### Overlay ribbon · Development preview
+
+Move the ribbon over the simulated height map without resizing the scan. Drag the dotted grip, use the pin to collapse the ribbon when the pointer leaves, or hold **Ctrl** and scroll over it to adjust background opacity. **F8** hides the ribbon so you can inspect the samples beneath it.
+
+![Floating ribbon over a simulated surface scan with a linked profile and inspection result](images/overlay-ribbon.png)
+
 ### Custom ribbon · Development preview
 
 Click a row in the simulated height map to see its profile and inspection result. **Peak** and **Valley** move the cursor to the highest and lowest samples. The custom ribbon combines Multi icons with compact control groups and moves extra commands into an overflow menu when space is limited.
 
-Both galleries use simulated data. The ribbon galleries are internal previews and are outside the Community Preview 4 download.
+All three ribbon galleries use simulated data. The ribbon galleries are internal previews and are outside the Community Preview 4 download.
 
 ![Custom ribbon with a simulated height map, line profile and inspection result](images/custom-ribbon.png)
 
@@ -108,12 +114,12 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.11 | Movable overlay ribbon with adjustable opacity, automatic collapse and shared inspection commands. |
 | Internal · Phase 0.3.10 | Native MFC and custom ribbon galleries for simulated surface inspection, with linked height maps, line profiles and tolerance checks. |
 | Internal · Phase 0.3.9 | Native and custom ribbons share input validation and command state. The custom layout supports one to three rows per column. |
 | Internal · Phase 0.3.8 | Custom ribbon with theme overrides, keyboard navigation and an overflow menu. |
 | Internal · Phase 0.3.7 | Native MFC ribbon with themed tabs, command groups, a theme split button and contextual cursor tools. |
 | Internal · Phase 0.3.6 | Shared commands for tabs, groups, split buttons, Quick Access and keyboard shortcuts. |
-| Planned · Phase 0.3.11 | Overlay ribbon for canvas-based tools. |
 | Planned · Phase 0.4 | Command-line tools and project scaffolding |
 | Planned · Phase 0.5 | AI development guidance and MCP integration |
 | Planned · Phase 1 | Shared components and module selection |
