@@ -203,6 +203,6 @@ The roadmap describes development goals. Future availability and licensing may c
 
 ## Usage terms
 
-Personal non-commercial use and internal technical evaluation before adoption are free. Commercial development, routine business use, equipment deployment and redistribution require separate written permission. This summary refers to the [Korean SDK terms](LICENSE.txt). The [MIT license](examples/LICENSE) covers only the example sources and build files.
+Personal non-commercial use and internal technical evaluation before adoption are free. Commercial development, routine business use, equipment deployment and redistribution require separate written permission. This summary refers to the [SDK terms of use](LICENSE.txt). The [MIT license](examples/LICENSE) covers only the example sources and build files.
 
 © 2026 4DMINE. All rights reserved.
