@@ -4,7 +4,7 @@
 
 **Modernize an MFC inspection screen while keeping the dialog resources and machine-control code you already use.** Apply a palette to a standard dialog, push buttons, edit fields, drop-down lists, checkboxes, trees, lists, tabs, group boxes, radio buttons, progress bars and sliders through the same C API.
 
-**[Download Community Preview 4 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.4/downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
+**[Download Community Preview 4 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.4-docs.1/downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
 
 ![Nine included theme palettes and their button states](images/themes.svg)
 

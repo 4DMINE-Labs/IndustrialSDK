@@ -8,7 +8,7 @@ Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현
 
 **AI 개발 에이전트와 함께 쓸 수 있도록 설계했습니다.** Community Preview는 API 목록과 실행 가능한 예제를 제공해, 생성된 코드가 실제 SDK와 맞는지 확인할 수 있습니다.
 
-**[Community Preview 4 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.4/downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip.sha256)
+**[Community Preview 4 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.4-docs.1/downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip.sha256)
 
 코드 서명이 없는 프리뷰입니다. ZIP 전체를 풀고 **`bin/CommunityGallery.exe`** 를 실행하세요. Visual Studio 없이 테마 9종과 버튼 상태별 색상을 비교할 수 있습니다. 숫자 1~9로 테마를 선택하고 F1로 Win32, F2로 MFC 예제를 열어 보세요.
 

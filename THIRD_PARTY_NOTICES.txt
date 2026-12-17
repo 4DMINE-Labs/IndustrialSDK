@@ -4,7 +4,7 @@ This package includes 4DMINE's own theme code, the public API and
 MIT-licensed examples. Portions of the Microsoft Visual C++ runtime are
 statically linked. MfcTheme.exe also links MFC statically.
 
-Windows system DLLs are not included. BlazeNN, ONNX, ZXing, MFC DLLs and
-the full Industrial UI library are not distributed in this package.
+Windows system DLLs are not included. ONNX, ZXing, MFC DLLs and the full
+Industrial UI library are not distributed in this package.
 
 This list applies only to this preview package.
