@@ -77,7 +77,9 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
-### Ribbon customization · Development preview
+### Ribbon editor and profiles · Development preview
+
+Create a tab for setup and another for inspection. Drag groups onto tabs, move commands between groups, or hold **Ctrl** while dragging a command to copy it. Use **New profile** to keep separate layouts for different tasks.
 
 In the internal galleries, press **F9** or choose **Settings → Customize** to reorder tabs, groups and commands, pin shortcuts to Quick Access, and choose the opening tab. **Apply once** changes the current window. **Save and apply** restores the layout the next time you open that gallery.
 
@@ -122,6 +124,7 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.13 | Create, rename and delete tabs and groups, drag to reorder, and switch between named profiles. |
 | Internal · Phase 0.3.12 | Ribbon customization, per-user layout files, automatic restore and factory defaults. |
 | Internal · Phase 0.3.11 | Movable overlay ribbon with adjustable opacity, automatic collapse and shared inspection commands. |
 | Internal · Phase 0.3.10 | Native MFC and custom ribbon galleries for simulated surface inspection, with linked height maps, line profiles and tolerance checks. |
