@@ -1,12 +1,14 @@
 # Industrial UI
 
-**Industrial UI**는 Industrial SDK의 Windows 검사 장비용 UI 라이브러리입니다. C++ · MFC · Win32 환경에서 사용할 수 있습니다.
+**Industrial SDK의 Windows 검사 장비용 UI 라이브러리** · C++ · MFC · Win32
 
-검사 화면을 도킹 패널로 구성하고, 규격을 벗어난 측정값을 찾고, 높이 데이터를 입체적으로 살펴봅니다.
+검사 화면을 도킹 패널로 구성하고, 규격을 벗어난 측정값을 찾고, 높이 데이터를 입체적으로 살펴보세요.
+
+**AI 개발 에이전트와 함께 쓸 수 있도록 설계했습니다.** Community Preview는 API 목록과 실행 가능한 예제를 제공해, 생성된 코드가 실제 SDK와 맞는지 확인할 수 있습니다.
 
 [![Industrial UI 컴포넌트 갤러리 — 기본 컨트롤, 데이터 그리드, MFC 도킹, 이벤트 로그, 실시간 차트, 히트맵](images/gallery.png)](images/gallery.png)
 
-**[테마 9종 비교](#themes)　·　[Win32 예제](examples/preview.c)　·　[릴리스](https://github.com/4DMINE-Labs/IndustrialSDK/releases)**
+**[AI 개발 가이드](#ai)　·　[테마 9종 비교](#themes)　·　[Win32 예제](examples/preview.c)　·　[릴리스](https://github.com/4DMINE-Labs/IndustrialSDK/releases)**
 
 ## 검사 화면 갤러리
 
@@ -26,6 +28,27 @@ Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 �
 |:---|:---|
 | [![온도 구간별 등고선을 겹쳐 표시한 히트맵](images/contour-overlay.png)](images/contour-overlay.png) | [![81×49 높이 데이터의 3D 표면과 밀리미터 색상 범례](images/surface.png)](images/surface.png) |
 | 같은 온도의 지점을 선으로 연결해 고온 영역의 경계를 살펴봅니다. | 표면을 회전하고 확대해 높이 차이를 밀리미터 단위로 확인합니다. |
+
+<a id="ai"></a>
+## AI와 함께 개발하기
+
+지금은 [공개 Win32 예제](examples/preview.c)를 열고 코딩 에이전트에 이렇게 요청해 보세요.
+
+> 테마가 바뀔 때 버튼 색상이 어떻게 결정되는지 설명해 줘. `MineGetButtonV1`을 호출하는 부분을 찾아 기본·호버·누름·비활성 상태의 플래그를 표로 정리해 줘.
+
+**배포 예정인 Community Preview ZIP**에는 코드 작성부터 검증까지 이어지는 자료가 들어 있습니다.
+
+| 작업 | SDK에서 확인할 자료 |
+|:---|:---|
+| 사용 가능한 기능 찾기 | `ai/sdk-index.json`에서 함수 원형, 인자 범위, 반환값과 실패 원인 후보를 조회합니다. |
+| 프로젝트에 연결하기 | `AGENTS.md`의 빌드 절차와 `include/MineUI.h`의 실제 선언을 대조합니다. |
+| 생성한 코드 검증하기 | `ai/inspect.cpp`와 `examples/preview.c`를 창 없이 실행해 결과를 비교합니다. |
+
+Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, 범위를 벗어난 테마 번호가 거부되는지 확인합니다.
+
+```text
+9 themes; accent=95A8FF; invalid index rejected
+```
 
 <a id="themes"></a>
 ## Community Preview 1 · 테마 9종
