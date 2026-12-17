@@ -77,6 +77,14 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
+### Ribbon tooltips and F1 help · Development preview
+
+Hover over **Start** to see the selected scan profile and its keyboard shortcut. Before starting a simulation, hover over **Stop** to learn why it is unavailable. Press **F1** for more detail and **Esc** to return.
+
+![Start tooltip with a scan profile, command description and shortcut](images/ribbon-help.png)
+
+Native, custom and overlay ribbon demos share the same help content. Hosts can provide images, custom drawings and their own F1 handler. This feature is outside the Community Preview 4 download.
+
 ### Preview styles in the ribbon gallery · Development preview
 
 Press **F6** or use the arrow beside **Theme** in the native, custom or overlay ribbon. Hover over a thumbnail to preview a theme, a height map palette or a profile line style. Click or press **Enter** to apply. Press **Esc** to keep the previous setting.
@@ -164,6 +172,7 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.19 | Illustrated command tooltips, explanations for unavailable actions and contextual F1 help. |
 | Internal · Phase 0.3.18 | Ribbon gallery with live previews, keyboard selection and custom thumbnails. |
 | Internal · Phase 0.3.17 | Backstage view, recent files, inspection projects and host-defined action pages. |
 | Internal · Phase 0.3.16 | Responsive ribbon layout, priority-based group collapse and popup menus. |
