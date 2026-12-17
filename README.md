@@ -77,6 +77,14 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
+### Find a ribbon command · Development preview
+
+Press **Ctrl+Shift+P** in the native, custom or overlay ribbon gallery. Type a command, tab or group name. For example, try **grid display** to find Grid in the Display group. Use the arrow keys and **Enter** to run it, or **Esc** to cancel.
+
+Search follows your current layout and shows shortcuts and unavailable actions. This feature is in the internal galleries and is outside the Community Preview 4 download.
+
+![Search results for Inspection with command paths and keyboard shortcuts](images/ribbon-search.png)
+
 ### Ribbon editor and profiles · Development preview
 
 Create a tab for setup and another for inspection. Drag groups onto tabs, move commands between groups, or hold **Ctrl** while dragging a command to copy it. Use **New profile** to keep separate layouts for different tasks.
@@ -124,6 +132,7 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.14 | Search ribbon commands by name or location and run them from the keyboard. |
 | Internal · Phase 0.3.13 | Create, rename and delete tabs and groups, drag to reorder, and switch between named profiles. |
 | Internal · Phase 0.3.12 | Ribbon customization, per-user layout files, automatic restore and factory defaults. |
 | Internal · Phase 0.3.11 | Movable overlay ribbon with adjustable opacity, automatic collapse and shared inspection commands. |
