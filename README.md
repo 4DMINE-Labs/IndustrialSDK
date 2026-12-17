@@ -79,13 +79,13 @@ These development screenshots show additional features outside the Community dow
 
 ### Custom ribbon · Development preview
 
-The custom ribbon draws its own tabs and command groups. Resize the window to move extra commands into the overflow menu, or collapse the ribbon to give the plot more space. Developers can adjust colors, button widths, and hover animation. Both ribbon demos use the same command model and simulated inspection data. Neither ships with Community Preview 4.
+Choose a simulated camera, enter an exposure time, and drag the gain slider to change the waveform. The custom ribbon stacks controls in columns of up to three rows. As the window narrows, it groups large buttons into compact columns before moving extra controls into the overflow menu. Developers can adjust colors, button widths, and hover animation. Both ribbon demos use the same command model and simulated inspection data. Neither ships with Community Preview 4.
 
 ![Custom ribbon showing active grid and limit controls above a simulated profile](images/custom-ribbon.png)
 
 ### Native MFC ribbon · Development preview
 
-Start a simulated inspection, toggle grid lines and limits, or move the measurement cursor. The Inspection and View tabs share command states with the Quick Access Toolbar. The ribbon follows all nine theme presets. This demo is outside the Community Preview 4 download.
+Start a simulated inspection, change camera settings, or toggle the grid and limits. MFC arranges the native combo box, numeric editor, slider and checkboxes as panels resize. The Inspection and View tabs share command states with the Quick Access Toolbar. The ribbon follows all nine theme presets. This demo is outside the Community Preview 4 download.
 
 ![MFC ribbon with inspection commands and a simulated surface profile](images/native-ribbon.png)
 
@@ -106,10 +106,12 @@ Start a simulated inspection, toggle grid lines and limits, or move the measurem
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
-| Internal · Phase 0.3.6 | The ribbon model shares commands across tabs, groups, split buttons and Quick Access. It handles shortcuts, toggle states and contextual tabs. Community Preview 4 does not include a ribbon. |
+| Internal · Phase 0.3.9 | Native and custom ribbons share input validation and command state. The custom layout supports one to three rows per column. |
 | Internal · Phase 0.3.8 | Custom ribbon with theme overrides, keyboard navigation and an overflow menu. |
 | Internal · Phase 0.3.7 | Native MFC ribbon with themed tabs, command groups, a theme split button and contextual cursor tools. |
-| Planned · Phase 0.3.9 | Explore overlay ribbon controls for canvas-based tools. |
+| Internal · Phase 0.3.6 | Shared commands for tabs, groups, split buttons, Quick Access and keyboard shortcuts. |
+| Planned · Phase 0.3.10 | Redesign both ribbon galleries around a full inspection workflow. |
+| Planned · Phase 0.3.11 | Overlay ribbon for canvas-based tools. |
 | Planned · Phase 0.4 | Command-line tools and project scaffolding |
 | Planned · Phase 0.5 | AI development guidance and MCP integration |
 | Planned · Phase 1 | Shared components and module selection |
