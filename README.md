@@ -79,13 +79,15 @@ These development screenshots show additional features outside the Community dow
 
 ### Custom ribbon · Development preview
 
-Choose a simulated camera, enter an exposure time, and drag the gain slider to change the waveform. The custom ribbon stacks controls in columns of up to three rows. As the window narrows, it groups large buttons into compact columns before moving extra controls into the overflow menu. Developers can adjust colors, button widths, and hover animation. Both ribbon demos use the same command model and simulated inspection data. Neither ships with Community Preview 4.
+Click a row in the simulated height map to see its profile and inspection result. **Peak** and **Valley** move the cursor to the highest and lowest samples. The custom ribbon combines Multi icons with compact control groups and moves extra commands into an overflow menu when space is limited.
 
-![Custom ribbon showing active grid and limit controls above a simulated profile](images/custom-ribbon.png)
+Both galleries use simulated data. The ribbon galleries are internal previews and are outside the Community Preview 4 download.
+
+![Custom ribbon with a simulated height map, line profile and inspection result](images/custom-ribbon.png)
 
 ### Native MFC ribbon · Development preview
 
-Start a simulated inspection, change camera settings, or toggle the grid and limits. MFC arranges the native combo box, numeric editor, slider and checkboxes as panels resize. The Inspection and View tabs share command states with the Quick Access Toolbar. The ribbon follows all nine theme presets. This demo is outside the Community Preview 4 download.
+The native MFC gallery uses the same six tabs, Multi icons and nine themes. Select a camera, adjust exposure and gain, then compare raw and smoothed profiles. On the initial frame, **Measurement → Strict** changes the tolerance from ±30 µm to ±10 µm and the result from PASS to FAIL. **Standard** restores the original limit. Zooming the profile preserves the full-row result.
 
 ![MFC ribbon with inspection commands and a simulated surface profile](images/native-ribbon.png)
 
@@ -106,11 +108,11 @@ Start a simulated inspection, change camera settings, or toggle the grid and lim
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.10 | Native MFC and custom ribbon galleries for simulated surface inspection, with linked height maps, line profiles and tolerance checks. |
 | Internal · Phase 0.3.9 | Native and custom ribbons share input validation and command state. The custom layout supports one to three rows per column. |
 | Internal · Phase 0.3.8 | Custom ribbon with theme overrides, keyboard navigation and an overflow menu. |
 | Internal · Phase 0.3.7 | Native MFC ribbon with themed tabs, command groups, a theme split button and contextual cursor tools. |
 | Internal · Phase 0.3.6 | Shared commands for tabs, groups, split buttons, Quick Access and keyboard shortcuts. |
-| Planned · Phase 0.3.10 | Redesign both ribbon galleries around a full inspection workflow. |
 | Planned · Phase 0.3.11 | Overlay ribbon for canvas-based tools. |
 | Planned · Phase 0.4 | Command-line tools and project scaffolding |
 | Planned · Phase 0.5 | AI development guidance and MCP integration |
