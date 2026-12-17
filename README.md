@@ -77,6 +77,14 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
+### Shared control help · Development preview
+
+Hover over **Stop** before starting an inspection to see why the button is disabled. Start the simulation and the same tooltip drops the warning. Press **F1** for details and **Esc** to close. The gallery also shares help topics between MFC fields and their canvas overlays.
+
+![Disabled Stop button with the condition for enabling it](images/control-help.png)
+
+This feature is under internal development and is outside Community Preview 4.
+
 ### Ribbon tooltips and F1 help · Development preview
 
 Hover over **Start** to see the selected scan profile and its keyboard shortcut. Before starting a simulation, hover over **Stop** to learn why it is unavailable. Press **F1** for more detail and **Esc** to return.
@@ -172,6 +180,7 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.20 | Shared tooltips and F1 help for MFC controls and overlays, with contextual targets such as tree nodes and grid cells. |
 | Internal · Phase 0.3.19 | Illustrated command tooltips, explanations for unavailable actions and contextual F1 help. |
 | Internal · Phase 0.3.18 | Ribbon gallery with live previews, keyboard selection and custom thumbnails. |
 | Internal · Phase 0.3.17 | Backstage view, recent files, inspection projects and host-defined action pages. |
