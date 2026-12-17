@@ -1,16 +1,20 @@
 # Industrial UI
 
-**English** · [한국어](README.ko.md) · Community Preview 2 · 0.1.68-preview.2 · Windows x64
+**English** · [한국어](README.ko.md) · Community Preview 3 · 0.1.68-preview.3 · Windows x64
 
-**Modernize an MFC inspection screen while keeping the dialog resources and machine-control code you already use.** Apply a palette to a standard dialog, push buttons, edit fields, drop-down lists and checkboxes through a C API.
+**Modernize an MFC inspection screen while keeping the dialog resources and machine-control code you already use.** Apply a palette to a standard dialog, push buttons, edit fields, drop-down lists, checkboxes, trees, lists and tabs through the same C API.
 
-**[Download Community Preview 2 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.2/downloads/4DMINE-IndustrialUI-0.1.68-preview.2-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.2-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
+**[Download Community Preview 3 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.3/downloads/4DMINE-IndustrialUI-0.1.68-preview.3-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.3-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
 
 ![Nine included theme palettes and their button states](images/themes.svg)
 
 ## Try the inspection dialog
 
 Extract the entire ZIP on Windows x64. Keep `MineUI.dll` beside the executables. Open **`bin/MfcTheme.exe`** and click **Run inspection**. The simulated reading of 12.04 mm passes the default tolerance. Select **Tight tolerance** and run it again to see it fail. Switch themes without losing the input or check state.
+
+![Community Preview 3 · MFC sample with tabs, station tree and measurement list](images/community-mfc.png)
+
+Select **Station 02** in the TreeView to see its readings in the ListCtrl. Use the TabControl to switch between **Measurements** and **Limits**. Change themes with a row selected to check that your selection stays in place. The diameter input on the left is an independent simulation.
 
 Open `bin/CommunityGallery.exe` for all nine themes. Use **1–9** or the arrow keys to browse, **F1** for Win32 and **F2** for MFC. The prebuilt examples need no Visual Studio installation. This preview is unsigned.
 
@@ -35,6 +39,11 @@ Call again with another index from 0 to 8 to change themes or discover newly add
 | Edit | Text and background colors |
 | ComboBox | Standard non-owner-drawn `CBS_DROPDOWNLIST` field |
 | CheckBox | Two-state check mark and label |
+| TreeView · CTreeCtrl | Native tree background and text |
+| ListCtrl · CListCtrl | Native background, text and text background |
+| TabControl · CTabCtrl | Top, single-row text tabs with an accent under the selection |
+
+Initialize common controls before creating the dialog. Use the [sample resources](examples/02_MFC_Theme/dialog.rc) with your existing message handlers. In report view, plain text column headers also follow the theme. Windows handles resizing, scrollbars, headers with icons or sort indicators and native selection colors. Owner-drawn lists and tabs with images, multiple rows, custom drawing or vertical layouts retain their native or application rendering. Detaching restores the original tree and list colors.
 
 Use direct child controls. Windows still draws the title bar, native borders and some popup elements. Keep your own drawing code for owner-drawn buttons. Call `MineDetachDialogThemeV1(GetSafeHwnd())` to restore native drawing before reparenting controls or unloading the DLL. Closing the dialog cleans up automatically. Both functions return 1 on success and 0 on failure.
 
@@ -75,6 +84,7 @@ These development screenshots show additional features outside the Community dow
 | Released · Phase 0.3–0.3.1 | API index, nine palettes, 576 button state combinations and runnable C, Win32 and MFC examples |
 | Completed · Phase 0.3.2 | Separate Community and internal full UI builds |
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
+| Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Planned · Phase 0.4 | Command-line tools and project scaffolding |
 | Planned · Phase 0.5 | AI development guidance and MCP integration |
 | Planned · Phase 1 | Shared components and module selection |

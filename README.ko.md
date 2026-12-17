@@ -1,6 +1,6 @@
 # Industrial UI
 
-[English](README.md) · **한국어** · Windows x64 · 0.1.68-preview.2
+[English](README.md) · **한국어** · Windows x64 · 0.1.68-preview.3
 
 **검증된 MFC 코드는 그대로, 검사 화면은 더 선명하게.**
 
@@ -8,7 +8,7 @@ Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현
 
 **AI 개발 에이전트와 함께 쓸 수 있도록 설계했습니다.** Community Preview는 API 목록과 실행 가능한 예제를 제공해, 생성된 코드가 실제 SDK와 맞는지 확인할 수 있습니다.
 
-**[Community Preview 2 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.2/downloads/4DMINE-IndustrialUI-0.1.68-preview.2-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.2-win-x64.zip.sha256)
+**[Community Preview 3 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.3/downloads/4DMINE-IndustrialUI-0.1.68-preview.3-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.3-win-x64.zip.sha256)
 
 코드 서명이 없는 프리뷰입니다. ZIP 전체를 풀고 **`bin/CommunityGallery.exe`** 를 실행하세요. Visual Studio 없이 테마 9종과 버튼 상태별 색상을 비교할 수 있습니다. 숫자 1~9로 테마를 선택하고 F1로 Win32, F2로 MFC 예제를 열어 보세요.
 
@@ -21,6 +21,20 @@ Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현
 **직접 연결하기**　[공개 선언 헤더](include/MineUI.h)를 포함하고 `lib/MineUI.lib`를 링크한 뒤 `bin/MineUI.dll`을 실행 파일 옆에 두세요. [C 콘솔](examples/01_HelloWorld/main.c)과 [MFC 대화상자](examples/02_MFC_Theme/main.cpp) 예제에서 사용법을 확인할 수 있습니다.
 
 <a id="mfc"></a>
+## Preview 3에서 추가된 기본 MFC 컨트롤
+
+![Community Preview 3 · MFC 예제의 탭과 검사 스테이션 트리, 측정값 목록](images/community-mfc.png)
+
+오른쪽 트리에서 **Station 02**를 선택하면 아래 목록에 측정값이 표시됩니다. **Measurements**와 **Limits** 탭으로 측정값과 허용 범위를 전환하세요. 목록 행을 선택한 채 테마를 바꿔도 선택 상태가 유지됩니다. 왼쪽 지름 입력은 별도의 모의 검사입니다.
+
+| 컨트롤 | 테마 적용 범위 |
+|---|---|
+| TreeView · CTreeCtrl | 트리 배경과 글자색 |
+| ListCtrl · CListCtrl | 목록 배경, 글자색과 글자 배경색 |
+| TabControl · CTabCtrl | 상단 한 줄 텍스트 탭과 선택 강조선 |
+
+[예제 리소스](examples/02_MFC_Theme/dialog.rc)처럼 컨트롤을 배치하고 창을 만들기 전에 공용 컨트롤을 초기화하세요. 보고서 보기에서는 일반 텍스트 열 헤더에도 테마가 적용됩니다. 열 너비 조절은 기존 방식대로 동작합니다. 아이콘이나 정렬 표시가 있는 헤더, 스크롤바, 트리·목록의 선택 강조색은 Windows 기본 표시를 유지합니다. 소유자 그리기 목록과 이미지·다중 행·세로·소유자 그리기 탭은 기존 그리기를 유지합니다. 테마를 해제하면 트리와 목록의 원래 색상이 복원됩니다.
+
 ## 대화상자에 테마 적용하기
 
 `MineUI.h`를 포함하고 `CDialog::OnInitDialog()` 호출 후 아래 코드를 실행합니다. [검사 예제](examples/02_MFC_Theme/main.cpp)에서 허용오차를 바꾸고 검사 버튼을 누르면 기존 메시지 처리를 확인할 수 있습니다. 기본 입력값 12.04 mm에서 Run inspection을 누르면 PASS가 표시됩니다. Tight tolerance를 체크한 뒤 다시 누르면 FAIL로 바뀝니다.
@@ -53,7 +67,7 @@ Industrial UI는 익숙한 Visual C++ 프로젝트 안에서 **기존 컨트롤�
 
 ## 검사 화면 갤러리
 
-Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다. **아래 기능은 전체 제품의 시연 범위이며, Community Preview 2는 테마 조회와 기본 MFC 컨트롤 테마 적용을 지원합니다.**
+Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다. **아래 기능은 전체 제품의 시연 범위이며, Community Preview 3는 테마 조회와 기본 MFC 컨트롤 테마 적용을 지원합니다.**
 
 | 도킹 레이아웃 | 검사 데이터 그리드 |
 |:---|:---|
@@ -92,7 +106,7 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 ```
 
 <a id="themes"></a>
-## Community Preview 2 · 테마 9종
+## Community Preview 3 · 테마 9종
 
 기존 C, C++ 및 MFC 프로젝트에서 테마 색상과 버튼 상태별 색상을 조회할 수 있습니다. 아래 비교표는 각 테마의 실제 강조색, 성공·경고·오류 색상과 기본 버튼 색상을 보여 줍니다.
 
@@ -109,8 +123,8 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 
 | 상태 | 범위 | 확인할 수 있는 내용 |
 |:---|:---|:---|
-| **공개** | Phase 0.3.3 · Community Preview 2 | Windows x64 DLL·LIB, 선언 헤더, Community 갤러리와 C·Win32·MFC 실행 파일 및 MIT 예제 소스 |
-| **내부 검증 완료** | Community Preview 2 | 테마 9종, 버튼 상태 조합 576개, C API 5개, C11·C++14 예제, AI용 API 색인과 DLL 내보내기 목록 대조 |
+| **공개** | Phase 0.3.4 · Community Preview 3 | TreeView·ListCtrl·TabControl 테마, Windows x64 DLL·LIB, 선언 헤더, Community 갤러리와 C·Win32·MFC 실행 파일 및 MIT 예제 소스 |
+| **내부 검증 완료** | Community Preview 3 | 테마 9종, 버튼 상태 조합 576개, C API 5개, C11·C++14 예제, AI용 API 색인과 DLL 내보내기 목록 대조 |
 | **개발 완료** | Phase 0.3.2 · 에디션 분리 | Community 배포 기능과 전체 제품 내부 빌드를 구분합니다. |
 | **개발 완료** | Phase 0.3 · API 메타데이터 자동 생성 | 빌드할 때 공개 C 헤더에서 함수와 인자, 구조체 배치, 플래그를 추출해 AI용 색인을 만듭니다. Windows x64에서 컴파일러와 DLL로 검증했습니다. |
 | **시연** | Industrial UI v0.1.68 | MFC 컨트롤과 도킹, 데이터 그리드, 실시간 차트, SPC 관리도, 히트맵·등고선·3D 표면. 도킹과 고급 시각화 등은 이번 ZIP에 포함되지 않습니다. |
