@@ -5,12 +5,28 @@
 #include <initializer_list>
 #include <MineUI.h>
 
+#pragma comment(linker, "/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
+
 class Inspection : public CDialog {
     CFont font;
     bool inspected = false;
     CTreeCtrl stations;
     CListCtrl readings;
     CTabCtrl pages;
+    CSliderCtrl cycle;
+    CProgressCtrl progress;
+    void updateCycle() {
+        int value = cycle.GetPos();
+        if (IsDlgButtonChecked(142)) value = 100 - value;
+        progress.SetPos(value);
+        CString label;
+        label.Format(L"%d%%", value);
+        SetDlgItemText(143, label);
+    }
+    LRESULT WindowProc(UINT msg, WPARAM w, LPARAM l) override {
+        if (msg == WM_HSCROLL && ready && l && (HWND)l == cycle.GetSafeHwnd()) updateCycle();
+        return CDialog::WindowProc(msg, w, l);
+    }
     HTREEITEM station[2]{};
     bool ready = false;
     int treeChanges = 0, listChanges = 0, tabChanges = 0;
@@ -23,7 +39,13 @@ class Inspection : public CDialog {
     }
     bool initControls() {
         if (!stations.SubclassDlgItem(131, this) || !readings.SubclassDlgItem(132, this) ||
-            !pages.SubclassDlgItem(130, this)) return false;
+            !pages.SubclassDlgItem(130, this) || !cycle.SubclassDlgItem(144, this) ||
+            !progress.SubclassDlgItem(145, this)) return false;
+        CheckRadioButton(141, 142, 141);
+        cycle.SetRange(0, 100);
+        progress.SetRange32(0, 100);
+        cycle.SetPos(65);
+        updateCycle();
         pages.InsertItem(0, L"Measurements");
         pages.InsertItem(1, L"Limits");
         auto root = stations.InsertItem(L"Inspection line");
@@ -53,6 +75,45 @@ class Inspection : public CDialog {
         return CDialog::OnNotify(w,l,result);
     }
 
+    bool verifyCycle(CDC& dc, const MineThemeV1& p) {
+        if (!IsDlgButtonChecked(142) || IsDlgButtonChecked(141) ||
+            cycle.GetPos()!=66 || progress.GetPos()!=34) return false;
+        COLORREF accent = RGB(p.accent >> 16, p.accent >> 8, p.accent);
+        COLORREF surface = RGB(p.surface >> 16, p.surface >> 8, p.surface);
+        CRect r;
+        progress.GetClientRect(&r);
+        progress.SendMessage(WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
+        if (dc.GetPixel(r.Width()/5, 2)!=accent || dc.GetPixel(r.Width()/2, 2)!=surface) return false;
+        progress.SetRange32(200, 600);
+        progress.SetPos(200);
+        progress.SendMessage(WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
+        if (dc.GetPixel(1,2)!=surface) return false;
+        progress.SetPos(400);
+        progress.SendMessage(WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
+        if (dc.GetPixel(r.Width()/4,2)!=accent || dc.GetPixel(3*r.Width()/4,2)!=surface) return false;
+        progress.SetPos(600);
+        for (int state : {PBST_PAUSED, PBST_ERROR, PBST_NORMAL}) {
+            progress.SendMessage(PBM_SETSTATE, state);
+            auto actual = progress.SendMessage(PBM_GETSTATE);
+            if (actual!=state) return false;
+            auto color = actual==PBST_ERROR ? p.error : actual==PBST_PAUSED ? p.warning : p.accent;
+            progress.SendMessage(WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
+            if (dc.GetPixel(r.right-2,2)!=RGB(color >> 16,color >> 8,color)) return false;
+        }
+        progress.SetRange32(0,100);
+        updateCycle();
+        cycle.GetThumbRect(&r);
+        cycle.SendMessage(WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
+        if (dc.GetPixel(r.CenterPoint())!=accent) return false;
+        GetDlgItem(140)->GetClientRect(&r);
+        SendDlgItemMessage(140, WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
+        if (dc.GetPixel(0,r.Height()/2)!=RGB(p.border >> 16,p.border >> 8,p.border)) return false;
+        GetDlgItem(142)->GetClientRect(&r);
+        CRect unit(0,0,8,8);
+        MapDialogRect(&unit);
+        SendDlgItemMessage(142, WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
+        return dc.GetPixel(1+unit.Height()/2,r.Height()/2)==accent;
+    }
     bool verify() {
         HWND h = GetSafeHwnd();
         if (MineApplyDialogThemeV1(nullptr, 0) || MineApplyDialogThemeV1(h, MineThemeCountV1()) ||
@@ -60,7 +121,10 @@ class Inspection : public CDialog {
         CClientDC screen(this);
         CDC dc;
         CBitmap bitmap;
-        if (!dc.CreateCompatibleDC(&screen) || !bitmap.CreateCompatibleBitmap(&screen, 640, 480)) return false;
+        CRect client;
+        GetClientRect(&client);
+        if (!dc.CreateCompatibleDC(&screen) ||
+            !bitmap.CreateCompatibleBitmap(&screen, client.Width(), client.Height())) return false;
         auto old = dc.SelectObject(&bitmap);
         bool ok = true;
         stations.SelectItem(station[1]);
@@ -70,11 +134,16 @@ class Inspection : public CDialog {
         int width = readings.GetColumnWidth(0) - 10;
         readings.SetColumnWidth(0, width);
         int notifications = treeChanges + listChanges + tabChanges;
+        SendDlgItemMessage(142, BM_CLICK);
+        if (progress.GetPos()!=35) ok=false;
+        cycle.SendMessage(WM_KEYDOWN,VK_RIGHT);
+        cycle.SendMessage(WM_KEYUP,VK_RIGHT);
         for (uint32_t i = 0; i < MineThemeCountV1(); ++i) {
             SendDlgItemMessage(115, CB_SETCURSEL, i);
             SendMessage(WM_COMMAND, MAKEWPARAM(115, CBN_SELCHANGE), (LPARAM)GetDlgItem(115)->m_hWnd);
             MineThemeV1 p{};
             ok = ok && MineGetThemeV1(i, &p);
+            ok = ok && verifyCycle(dc,p);
             COLORREF bg = RGB(p.surface >> 16, p.surface >> 8, p.surface);
             COLORREF ink = RGB(p.text >> 16, p.text >> 8, p.text);
             ok = ok && stations.GetBkColor() == bg && stations.GetTextColor() == ink &&
@@ -110,6 +179,7 @@ class Inspection : public CDialog {
                stations.GetBkColor() == RGB(23,41,62) && stations.GetTextColor() == RGB(41,62,23) &&
                readings.GetBkColor() == RGB(33,44,55) && readings.GetTextBkColor() == RGB(11,22,33) &&
                readings.GetTextColor() == RGB(77,88,99) &&
+               IsDlgButtonChecked(142) && progress.GetPos()==34 && cycle.GetPos()==66 &&
                MineApplyDialogThemeV1(h, 0) && IsDlgButtonChecked(116);
     }
 
@@ -149,6 +219,10 @@ class Inspection : public CDialog {
         inspected = true;
     }
     BOOL OnCommand(WPARAM w, LPARAM l) override {
+        if ((LOWORD(w)==141 || LOWORD(w)==142) && HIWORD(w)==BN_CLICKED) {
+            updateCycle();
+            return TRUE;
+        }
         if (LOWORD(w) == 115 && HIWORD(w) == CBN_SELCHANGE) {
             auto index = SendDlgItemMessage(115, CB_GETCURSEL);
             if (!MineApplyDialogThemeV1(GetSafeHwnd(), (uint32_t)index)) EndDialog(-1);
@@ -166,7 +240,8 @@ class InspectionApp : public CWinApp {
     int code = 1;
     BOOL InitInstance() override {
         CWinApp::InitInstance();
-        INITCOMMONCONTROLSEX controls{sizeof(controls), ICC_TREEVIEW_CLASSES | ICC_LISTVIEW_CLASSES | ICC_TAB_CLASSES};
+        INITCOMMONCONTROLSEX controls{sizeof(controls), ICC_TREEVIEW_CLASSES | ICC_LISTVIEW_CLASSES |
+                                     ICC_TAB_CLASSES | ICC_PROGRESS_CLASS | ICC_BAR_CLASSES};
         if (!InitCommonControlsEx(&controls)) return FALSE;
         Inspection dialog(CString(m_lpCmdLine).Trim() == L"--test");
         m_pMainWnd = &dialog;

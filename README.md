@@ -1,10 +1,10 @@
 # Industrial UI
 
-**English** · [한국어](README.ko.md) · Community Preview 3 · 0.1.68-preview.3 · Windows x64
+**English** · [한국어](README.ko.md) · Community Preview 4 · 0.1.68-preview.4 · Windows x64
 
-**Modernize an MFC inspection screen while keeping the dialog resources and machine-control code you already use.** Apply a palette to a standard dialog, push buttons, edit fields, drop-down lists, checkboxes, trees, lists and tabs through the same C API.
+**Modernize an MFC inspection screen while keeping the dialog resources and machine-control code you already use.** Apply a palette to a standard dialog, push buttons, edit fields, drop-down lists, checkboxes, trees, lists, tabs, group boxes, radio buttons, progress bars and sliders through the same C API.
 
-**[Download Community Preview 3 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.3/downloads/4DMINE-IndustrialUI-0.1.68-preview.3-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.3-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
+**[Download Community Preview 4 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.4/downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
 
 ![Nine included theme palettes and their button states](images/themes.svg)
 
@@ -12,7 +12,11 @@
 
 Extract the entire ZIP on Windows x64. Keep `MineUI.dll` beside the executables. Open **`bin/MfcTheme.exe`** and click **Run inspection**. The simulated reading of 12.04 mm passes the default tolerance. Select **Tight tolerance** and run it again to see it fail. Switch themes without losing the input or check state.
 
-![Community Preview 3 · MFC sample with tabs, station tree and measurement list](images/community-mfc.png)
+![Inspection cycle with native MFC radio buttons, slider and progress bar](images/community-cycle.png)
+
+In **Inspection cycle**, select **Remaining** to display 35% instead of 65%. Move the slider or use the arrow keys while it has focus. The progress bar and percentage update together. Choose **Completed** to see the original direction. Changing the theme keeps the selected mode and position.
+
+![Community Preview 4 · MFC sample with tabs, station tree and measurement list](images/community-mfc.png)
 
 Select **Station 02** in the TreeView to see its readings in the ListCtrl. Use the TabControl to switch between **Measurements** and **Limits**. Change themes with a row selected to check that your selection stays in place. The diameter input on the left is an independent simulation.
 
@@ -39,11 +43,15 @@ Call again with another index from 0 to 8 to change themes or discover newly add
 | Edit | Text and background colors |
 | ComboBox | Standard non-owner-drawn `CBS_DROPDOWNLIST` field |
 | CheckBox | Two-state check mark and label |
+| GroupBox · CButton | Caption and frame around sibling controls |
+| RadioButton · CButton | Standard radio indicator, label and keyboard focus |
+| ProgressBar · CProgressCtrl | Determinate fill based on the native range, with paused and error colors on supported controls |
+| Slider · CSliderCtrl | Track, thumb, tick marks and focus outline |
 | TreeView · CTreeCtrl | Native tree background and text |
 | ListCtrl · CListCtrl | Native background, text and text background |
 | TabControl · CTabCtrl | Top, single-row text tabs with an accent under the selection |
 
-Initialize common controls before creating the dialog. Use the [sample resources](examples/02_MFC_Theme/dialog.rc) with your existing message handlers. In report view, plain text column headers also follow the theme. Windows handles resizing, scrollbars, headers with icons or sort indicators and native selection colors. Owner-drawn lists and tabs with images, multiple rows, custom drawing or vertical layouts retain their native or application rendering. Detaching restores the original tree and list colors.
+Initialize common controls before creating the dialog. Include `ICC_PROGRESS_CLASS` and `ICC_BAR_CLASSES` in `InitCommonControlsEx`. Use common controls v6 for progress states. Marquee progress bars, push-style or right-indicator radio buttons and sliders with selection ranges or hidden thumbs retain native rendering. Use the [sample resources](examples/02_MFC_Theme/dialog.rc) with your existing message handlers. In report view, plain text column headers also follow the theme. Windows handles resizing, scrollbars, headers with icons or sort indicators and native selection colors. Owner-drawn lists and tabs with images, multiple rows, custom drawing or vertical layouts retain their native or application rendering. Detaching restores the original tree and list colors.
 
 Use direct child controls. Windows still draws the title bar, native borders and some popup elements. Keep your own drawing code for owner-drawn buttons. Call `MineDetachDialogThemeV1(GetSafeHwnd())` to restore native drawing before reparenting controls or unloading the DLL. Closing the dialog cleans up automatically. Both functions return 1 on success and 0 on failure.
 
@@ -85,6 +93,7 @@ These development screenshots show additional features outside the Community dow
 | Completed · Phase 0.3.2 | Separate Community and internal full UI builds |
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
+| Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
 | Planned · Phase 0.4 | Command-line tools and project scaffolding |
 | Planned · Phase 0.5 | AI development guidance and MCP integration |
 | Planned · Phase 1 | Shared components and module selection |

@@ -16,7 +16,7 @@ if errorlevel 1 exit /b 1
 if /i not "%~1"=="--mfc" exit /b 0
 rc /nologo /fo dialog.res 02_MFC_Theme\dialog.rc
 if errorlevel 1 exit /b 1
-cl /nologo /std:c++14 /EHsc /MT /DUNICODE /D_UNICODE /DNOMINMAX /I..\include 02_MFC_Theme\main.cpp dialog.res ..\lib\MineUI.lib /Fe:..\bin\MfcTheme.exe /link /SUBSYSTEM:WINDOWS /ENTRY:wWinMainCRTStartup
+cl /nologo /std:c++14 /EHsc /MT /DUNICODE /D_UNICODE /DNOMINMAX /I..\include 02_MFC_Theme\main.cpp dialog.res ..\lib\MineUI.lib /Fe:..\bin\MfcTheme.exe /link /MANIFEST:EMBED /SUBSYSTEM:WINDOWS /ENTRY:wWinMainCRTStartup
 if errorlevel 1 exit /b 1
 ..\bin\MfcTheme.exe --test
 exit /b %errorlevel%

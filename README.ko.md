@@ -1,6 +1,6 @@
 # Industrial UI
 
-[English](README.md) · **한국어** · Windows x64 · 0.1.68-preview.3
+[English](README.md) · **한국어** · Windows x64 · 0.1.68-preview.4
 
 **검증된 MFC 코드는 그대로, 검사 화면은 더 선명하게.**
 
@@ -8,7 +8,7 @@ Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현
 
 **AI 개발 에이전트와 함께 쓸 수 있도록 설계했습니다.** Community Preview는 API 목록과 실행 가능한 예제를 제공해, 생성된 코드가 실제 SDK와 맞는지 확인할 수 있습니다.
 
-**[Community Preview 3 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.3/downloads/4DMINE-IndustrialUI-0.1.68-preview.3-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.3-win-x64.zip.sha256)
+**[Community Preview 4 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.4/downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.4-win-x64.zip.sha256)
 
 코드 서명이 없는 프리뷰입니다. ZIP 전체를 풀고 **`bin/CommunityGallery.exe`** 를 실행하세요. Visual Studio 없이 테마 9종과 버튼 상태별 색상을 비교할 수 있습니다. 숫자 1~9로 테마를 선택하고 F1로 Win32, F2로 MFC 예제를 열어 보세요.
 
@@ -21,9 +21,24 @@ Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현
 **직접 연결하기**　[공개 선언 헤더](include/MineUI.h)를 포함하고 `lib/MineUI.lib`를 링크한 뒤 `bin/MineUI.dll`을 실행 파일 옆에 두세요. [C 콘솔](examples/01_HelloWorld/main.c)과 [MFC 대화상자](examples/02_MFC_Theme/main.cpp) 예제에서 사용법을 확인할 수 있습니다.
 
 <a id="mfc"></a>
-## Preview 3에서 추가된 기본 MFC 컨트롤
+## Preview 4에서 추가된 기본 MFC 컨트롤
 
-![Community Preview 3 · MFC 예제의 탭과 검사 스테이션 트리, 측정값 목록](images/community-mfc.png)
+![검사 진행률을 보여 주는 MFC 그룹 상자와 라디오 버튼, 슬라이더, 진행 막대](images/community-cycle.png)
+
+예제 하단 **Inspection cycle**에서 **Remaining**을 선택하면 완료율 65%가 잔여율 35%로 바뀝니다. 슬라이더를 끌거나 포커스를 준 뒤 방향키를 누르면 진행 막대와 숫자가 함께 바뀝니다. **Completed**를 선택하면 다시 완료율을 표시합니다. 테마를 바꿔도 선택한 모드와 슬라이더 위치는 유지됩니다.
+
+| 컨트롤 | 테마 적용 범위 |
+|---|---|
+| GroupBox · CButton | 그룹 제목과 테두리 |
+| RadioButton · CButton | 선택 표시, 레이블, 키보드 포커스 |
+| ProgressBar · CProgressCtrl | 실제 범위에 따른 진행률과 일시 정지·오류 상태 색상 |
+| Slider · CSliderCtrl | 트랙, 손잡이, 눈금과 포커스 표시 |
+
+창 생성 전에 `InitCommonControlsEx`에 `ICC_PROGRESS_CLASS`와 `ICC_BAR_CLASSES`를 포함하세요. 진행 상태 색상은 공용 컨트롤 v6에서 지원합니다. 무한 진행 막대, 누름 단추형 또는 오른쪽 표시형 라디오 버튼, 선택 구간이나 손잡이 숨김 스타일을 쓰는 슬라이더는 기존 그리기를 유지합니다.
+
+## 트리·목록·탭 사용하기
+
+![Community Preview 4 · MFC 예제의 탭과 검사 스테이션 트리, 측정값 목록](images/community-mfc.png)
 
 오른쪽 트리에서 **Station 02**를 선택하면 아래 목록에 측정값이 표시됩니다. **Measurements**와 **Limits** 탭으로 측정값과 허용 범위를 전환하세요. 목록 행을 선택한 채 테마를 바꿔도 선택 상태가 유지됩니다. 왼쪽 지름 입력은 별도의 모의 검사입니다.
 
@@ -67,7 +82,7 @@ Industrial UI는 익숙한 Visual C++ 프로젝트 안에서 **기존 컨트롤�
 
 ## 검사 화면 갤러리
 
-Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다. **아래 기능은 전체 제품의 시연 범위이며, Community Preview 3는 테마 조회와 기본 MFC 컨트롤 테마 적용을 지원합니다.**
+Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다. **아래 기능은 전체 제품의 시연 범위이며, Community Preview 4는 테마 조회와 기본 MFC 컨트롤 테마 적용을 지원합니다.**
 
 | 도킹 레이아웃 | 검사 데이터 그리드 |
 |:---|:---|
@@ -106,7 +121,7 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 ```
 
 <a id="themes"></a>
-## Community Preview 3 · 테마 9종
+## Community Preview 4 · 테마 9종
 
 기존 C, C++ 및 MFC 프로젝트에서 테마 색상과 버튼 상태별 색상을 조회할 수 있습니다. 아래 비교표는 각 테마의 실제 강조색, 성공·경고·오류 색상과 기본 버튼 색상을 보여 줍니다.
 
@@ -123,8 +138,8 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 
 | 상태 | 범위 | 확인할 수 있는 내용 |
 |:---|:---|:---|
-| **공개** | Phase 0.3.4 · Community Preview 3 | TreeView·ListCtrl·TabControl 테마, Windows x64 DLL·LIB, 선언 헤더, Community 갤러리와 C·Win32·MFC 실행 파일 및 MIT 예제 소스 |
-| **내부 검증 완료** | Community Preview 3 | 테마 9종, 버튼 상태 조합 576개, C API 5개, C11·C++14 예제, AI용 API 색인과 DLL 내보내기 목록 대조 |
+| **공개** | Phase 0.3.5 · Community Preview 4 | 기본 MFC 12종 테마, Windows x64 DLL·LIB, 선언 헤더, Community 갤러리와 C·Win32·MFC 실행 파일 및 MIT 예제 소스 |
+| **내부 검증 완료** | Community Preview 4 | 테마 9종, 버튼 상태 조합 576개, C API 5개, C11·C++14 예제, AI용 API 색인과 DLL 내보내기 목록 대조 |
 | **개발 완료** | Phase 0.3.2 · 에디션 분리 | Community 배포 기능과 전체 제품 내부 빌드를 구분합니다. |
 | **개발 완료** | Phase 0.3 · API 메타데이터 자동 생성 | 빌드할 때 공개 C 헤더에서 함수와 인자, 구조체 배치, 플래그를 추출해 AI용 색인을 만듭니다. Windows x64에서 컴파일러와 DLL로 검증했습니다. |
 | **시연** | Industrial UI v0.1.68 | MFC 컨트롤과 도킹, 데이터 그리드, 실시간 차트, SPC 관리도, 히트맵·등고선·3D 표면. 도킹과 고급 시각화 등은 이번 ZIP에 포함되지 않습니다. |
