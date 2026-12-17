@@ -77,6 +77,14 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
+### Ribbon KeyTips · Development preview
+
+Tap **Alt** to see the keys for tabs and Quick Access in the native, custom and overlay galleries. In the default layout, press **Alt → I → A → S** in sequence to start a simulated inspection. Press **Alt → 2** to stop it.
+
+Use the arrow keys and **Enter** to navigate, **Esc** to go back, or **F2** to change a key for the current profile. The internal galleries include this feature. Community Preview 4 does not include it.
+
+![Ribbon KeyTips for six tabs and four Quick Access commands](images/ribbon-keytips.png)
+
 ### Find a ribbon command · Development preview
 
 Press **Ctrl+Shift+P** in the native, custom or overlay ribbon gallery. Type a command, tab or group name. For example, try **grid display** to find Grid in the Display group. Use the arrow keys and **Enter** to run it, or **Esc** to cancel.
@@ -132,6 +140,7 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.15 | Navigate the ribbon with Alt, edit field values and customize access keys per profile. |
 | Internal · Phase 0.3.14 | Search ribbon commands by name or location and run them from the keyboard. |
 | Internal · Phase 0.3.13 | Create, rename and delete tabs and groups, drag to reorder, and switch between named profiles. |
 | Internal · Phase 0.3.12 | Ribbon customization, per-user layout files, automatic restore and factory defaults. |
