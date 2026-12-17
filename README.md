@@ -77,6 +77,14 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
+### Preview styles in the ribbon gallery · Development preview
+
+Press **F6** or use the arrow beside **Theme** in the native, custom or overlay ribbon. Hover over a thumbnail to preview a theme, a height map palette or a profile line style. Click or press **Enter** to apply. Press **Esc** to keep the previous setting.
+
+![Mist theme preview over the inspection map and profile](images/ribbon-gallery.png)
+
+The host can supply icons, bitmap thumbnails or custom drawing callbacks. This internal gallery feature is outside the Community Preview 4 download.
+
 ### File menu and Backstage view · Development preview
 
 Choose **File** or press **Alt+F** in the native, custom or overlay ribbon gallery. Save a simulated inspection project, reopen a recent file, switch themes or manage ribbon profiles. Press **Esc** to return to the inspection.
@@ -156,6 +164,7 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
+| Internal · Phase 0.3.18 | Ribbon gallery with live previews, keyboard selection and custom thumbnails. |
 | Internal · Phase 0.3.17 | Backstage view, recent files, inspection projects and host-defined action pages. |
 | Internal · Phase 0.3.16 | Responsive ribbon layout, priority-based group collapse and popup menus. |
 | Internal · Phase 0.3.15 | Navigate the ribbon with Alt, edit field values and customize access keys per profile. |
