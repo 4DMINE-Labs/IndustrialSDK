@@ -1,4 +1,4 @@
-/* Copyright (c) 2026 HEE SUN LEE (4DMINE). MIT, see examples/LICENSE. */
+/* Copyright (c) 2026 4DMINE. MIT, see examples/LICENSE. */
 #define UNICODE
 #include <windows.h>
 #include <stdio.h>

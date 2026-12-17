@@ -17,4 +17,4 @@ Community Preview 1은 기존 C, C++ 및 MFC 프로젝트에서 테마 색상과
 - SDK 본체는 개인 비상업적 사용과 기업 내부 평가에 무료입니다. 운영·상업적 개발·납품에는 별도 계약이 필요합니다. 실제 조건은 각 배포본의 LICENSE.txt를 확인하세요.
 - 도입 문의는 Issues에 공개 가능한 용도만 적어 주세요. 연락처, 고객명, 장비 사양, 계약서나 비공개 소스는 게시하지 마세요.
 
-© 2026 HEE SUN LEE (4DMINE).
+© 2026 4DMINE. All rights reserved.
