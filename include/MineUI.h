@@ -25,6 +25,11 @@ MINE_API uint32_t MineThemeCountV1(void);
 /* Both getters return 1 on success and 0 for invalid input. Index is zero-based. */
 MINE_API int MineGetThemeV1(uint32_t index, MineThemeV1* out);
 MINE_API int MineGetButtonV1(uint32_t index, uint32_t flags, MineButtonV1* out);
+/* Pass a live Unicode dialog HWND from its UI thread. Apply again to change
+   theme or discover new direct children. Detach before unloading the DLL.
+   Destruction detaches automatically. Returns 1 on success, 0 on failure. */
+MINE_API int MineApplyDialogThemeV1(void* dialog, uint32_t index);
+MINE_API int MineDetachDialogThemeV1(void* dialog);
 #ifdef __cplusplus
 }
 #endif

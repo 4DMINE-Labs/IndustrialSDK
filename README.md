@@ -1,119 +1,88 @@
 # Industrial UI
 
-**검증된 MFC 코드는 그대로, 검사 화면은 더 선명하게.**
+**English** · [한국어](README.ko.md) · Community Preview 2 · 0.1.68-preview.2 · Windows x64
 
-Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현대화하는 Industrial SDK의 Windows UI 라이브러리입니다. 장비 제어와 검사 알고리즘을 유지하면서, 자주 쓰는 대화상자 하나부터 개선할 수 있습니다.
+**Modernize an MFC inspection screen while keeping the dialog resources and machine-control code you already use.** Apply a palette to a standard dialog, push buttons, edit fields, drop-down lists and checkboxes through a C API.
 
-**AI 개발 에이전트와 함께 쓸 수 있도록 설계했습니다.** Community Preview는 API 목록과 실행 가능한 예제를 제공해, 생성된 코드가 실제 SDK와 맞는지 확인할 수 있습니다.
+**[Download Community Preview 2 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.2/downloads/4DMINE-IndustrialUI-0.1.68-preview.2-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.2-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
 
-**[Community Preview 1 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.1/downloads/4DMINE-IndustrialUI-0.1.68-preview.1-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.1-win-x64.zip.sha256)
+![Nine included theme palettes and their button states](images/themes.svg)
 
-ZIP 전체를 풀고 **`bin/CommunityGallery.exe`** 를 실행하세요. Visual Studio 없이 테마 9종과 버튼 상태별 색상을 비교할 수 있습니다. 숫자 1~9로 테마를 선택하고 F1로 Win32, F2로 MFC 예제를 열어 보세요.
+## Try the inspection dialog
 
-> 아래 이미지는 전체 제품의 개발 화면입니다. Community 갤러리에는 테마와 버튼 색상 예제만 포함됩니다. 도킹, 그리드, 차트, Vision 기능은 포함되지 않습니다.
+Extract the entire ZIP on Windows x64. Keep `MineUI.dll` beside the executables. Open **`bin/MfcTheme.exe`** and click **Run inspection**. The simulated reading of 12.04 mm passes the default tolerance. Select **Tight tolerance** and run it again to see it fail. Switch themes without losing the input or check state.
 
-[![Industrial UI 컴포넌트 갤러리 — 기본 컨트롤, 데이터 그리드, MFC 도킹, 이벤트 로그, 실시간 차트, 히트맵](images/gallery.png)](images/gallery.png)
+Open `bin/CommunityGallery.exe` for all nine themes. Use **1–9** or the arrow keys to browse, **F1** for Win32 and **F2** for MFC. The prebuilt examples need no Visual Studio installation. This preview is unsigned.
 
-**[개발 로드맵](#roadmap)　·　[MFC 화면 개선](#mfc)　·　[AI 개발 가이드](#ai)　·　[테마 9종 비교](#themes)　·　[Win32 예제](examples/preview.c)　·　[릴리스](https://github.com/4DMINE-Labs/IndustrialSDK/releases)**
+## Apply a theme to an existing MFC dialog
 
-**직접 연결하기**　[공개 선언 헤더](include/MineUI.h)를 포함하고 `lib/MineUI.lib`를 링크한 뒤 `bin/MineUI.dll`을 실행 파일 옆에 두세요. [C 콘솔](examples/01_HelloWorld/main.c)과 [MFC 대화상자](examples/02_MFC_Theme/main.cpp) 예제에서 사용법을 확인할 수 있습니다.
+1. Add `include` to the C/C++ include directories and link `lib/MineUI.lib` in an x64 Unicode project.
+2. Copy the matching `bin/MineUI.dll` next to the executable.
+3. Include [MineUI.h](include/MineUI.h). After calling `CDialog::OnInitDialog()`, run this on the dialog's UI thread.
 
-<a id="mfc"></a>
-## 기존 MFC 프로젝트에서 시작하세요
-
-검사 항목이 늘면서 카메라 영상은 작아지고, 불량 원인을 찾으려면 여러 창을 오가게 됩니다. 이때 프로그램 전체를 다시 만들 필요가 있을까요?
-
-Industrial UI는 익숙한 Visual C++ 프로젝트 안에서 **기존 컨트롤을 확장하거나 필요한 부분에 새 컨트롤을 추가**할 수 있도록 설계했습니다.
-
-| 바꾸고 싶은 화면 | MFC에서 적용하는 방법 |
-|:---|:---|
-| 작업자가 매일 쓰는 설정 창 | 기존 대화상자 리소스와 컨트롤 ID를 유지하고 버튼, 입력창, 콤보박스에 공통 테마를 연결합니다. |
-| 카메라 영상이 좁아진 검사 창 | MFC 도킹 패널에 속성과 결과를 배치합니다. 설정할 때는 패널을 펼치고 검사 중에는 숨겨 영상 공간을 확보합니다. |
-| 숫자만 길게 늘어선 측정 결과 | 기존 검사 결과를 데이터 그리드와 차트에 연결해 불합격 항목과 측정값의 변화를 한 화면에서 확인합니다. |
-
-**어디서부터 적용할까요?** Community Preview 1에서는 직접 그리는 MFC 버튼 하나에 `MineGetButtonV1`으로 가져온 배경색·글자색·테두리색을 적용할 수 있습니다. 기존 클릭 처리 코드는 유지하고 그리기 부분만 바꿔 보세요.
-
-대화상자와 도킹 패널을 확장하는 MFC 클래스는 아래 전체 제품 시연에 사용했습니다. 이 클래스들은 공유 MFC·Unicode·C++20 환경을 기준으로 하며, 구형 Visual Studio에서의 호환성은 아직 검증하지 않았습니다.
-
-## 검사 화면 갤러리
-
-Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다. **아래 기능은 전체 제품의 시연 범위이며, Community Preview 1은 테마와 버튼 색상 API를 제공합니다.**
-
-| 도킹 레이아웃 | 검사 데이터 그리드 |
-|:---|:---|
-| [![도킹된 프로젝트 및 속성 패널과 플랜지 검사 결과](images/docking.png)](images/docking.png) | [![측정값 셀 선택, 열 정렬과 판정 목록](images/standard.png)](images/standard.png) |
-| 도면에서 빨간색으로 표시한 홀과 하단의 불합격 항목을 함께 확인합니다. | 검사 항목별 측정값을 정렬하고 셀을 선택해 편집합니다. |
-
-| 실시간 신호 분석 | SPC 공정 관리 |
-|:---|:---|
-| [![센서 두 채널의 파형과 A·B 측정 커서](images/chart-analysis.png)](images/chart-analysis.png) | [![I-MR 관리도와 규격 이탈 지점, 공정능력 지수](images/spc.png)](images/spc.png) |
-| 두 커서 사이의 시간차와 센서별 신호 변화를 읽습니다. | 관리도에서 이상 지점을 찾고 Cp·Cpk·Pp·Ppk를 확인합니다. |
-
-| 열 분포와 등고선 | 3D 표면 측정 |
-|:---|:---|
-| [![온도 구간별 등고선을 겹쳐 표시한 히트맵](images/contour-overlay.png)](images/contour-overlay.png) | [![81×49 높이 데이터의 3D 표면과 밀리미터 색상 범례](images/surface.png)](images/surface.png) |
-| 같은 온도의 지점을 선으로 연결해 고온 영역의 경계를 살펴봅니다. | 표면을 회전하고 확대해 높이 차이를 밀리미터 단위로 확인합니다. |
-
-<a id="ai"></a>
-## AI와 함께 개발하기
-
-지금은 [공개 Win32 예제](examples/preview.c)를 열고 코딩 에이전트에 이렇게 요청해 보세요.
-
-> 테마가 바뀔 때 버튼 색상이 어떻게 결정되는지 설명해 줘. `MineGetButtonV1`을 호출하는 부분을 찾아 기본·호버·누름·비활성 상태의 플래그를 표로 정리해 줘.
-
-**Community Preview ZIP**에는 코드 작성부터 검증까지 이어지는 자료가 들어 있습니다.
-
-| 작업 | SDK에서 확인할 자료 |
-|:---|:---|
-| 사용 가능한 기능 찾기 | `ai/sdk-index.json`에서 함수 원형, 인자 범위, 반환값과 실패 원인 후보를 조회합니다. |
-| 프로젝트에 연결하기 | `AGENTS.md`의 빌드 절차와 `include/MineUI.h`의 실제 선언을 대조합니다. |
-| 생성한 코드 검증하기 | `ai/inspect.cpp`와 `examples/preview.c`를 창 없이 실행해 결과를 비교합니다. |
-
-Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, 범위를 벗어난 테마 번호가 거부되는지 확인합니다.
-
-```text
-9 themes; accent=95A8FF; invalid index rejected
+```cpp
+if (!MineApplyDialogThemeV1(GetSafeHwnd(), 0)) {
+    TRACE(_T("Theme unavailable\n"));
+}
 ```
 
-<a id="themes"></a>
-## Community Preview 1 · 테마 9종
+Call again with another index from 0 to 8 to change themes or discover newly added controls. The [MFC sample](examples/02_MFC_Theme/main.cpp) keeps its original resource IDs and handles commands in the dialog.
 
-기존 C, C++ 및 MFC 프로젝트에서 테마 색상과 버튼 상태별 색상을 조회할 수 있습니다. 아래 비교표는 각 테마의 실제 강조색, 성공·경고·오류 색상과 기본 버튼 색상을 보여 줍니다.
+| Supported element | What changes |
+|---|---|
+| Dialog | Client background and static label colors |
+| Button | Standard text push buttons, including the default button |
+| Edit | Text and background colors |
+| ComboBox | Standard non-owner-drawn `CBS_DROPDOWNLIST` field |
+| CheckBox | Two-state check mark and label |
 
-![Dark, Midnight Blue, Graphite, Slate, Mist, Sage, Linen, Light, High Contrast 테마 비교표](images/themes.svg)
+Use direct child controls. Windows still draws the title bar, native borders and some popup elements. Keep your own drawing code for owner-drawn buttons. Call `MineDetachDialogThemeV1(GetSafeHwnd())` to restore native drawing before reparenting controls or unloading the DLL. Closing the dialog cleans up automatically. Both functions return 1 on success and 0 on failure.
 
-### 예제 실행
+## Build the examples
 
-**예제 다시 빌드하기**　Windows SDK가 설치된 Visual Studio x64 Native Tools 명령 프롬프트에서 압축을 푼 폴더 또는 저장소 루트로 이동하세요. `examples\build.cmd`로 C 콘솔과 Win32 예제를 빌드합니다. MFC 구성 요소가 설치되어 있다면 `examples\build.cmd --mfc`로 MFC 예제까지 빌드할 수 있습니다. 검증 환경은 MSVC v143 x64 Release입니다.
+Use an x64 Visual Studio Native Tools prompt with the Windows SDK. The MFC build also requires the matching MFC component. Tested with MSVC v143 in Release mode.
 
-<a id="roadmap"></a>
-## 개발 로드맵
+```bat
+examples\build.cmd
+examples\build.cmd --mfc
+bin\MfcTheme.exe --test
+```
 
-### 지금 어디까지 왔나요?
+The first command builds [HelloWorld](examples/01_HelloWorld/main.c) and the [Win32 preview](examples/preview.c). The second includes the MFC sample. Alternatively open [examples](examples/CMakeLists.txt) as a CMake project and set `MINE_MFC=ON`.
 
-| 상태 | 범위 | 확인할 수 있는 내용 |
-|:---|:---|:---|
-| **공개** | Phase 0.3.1 · Community Preview 1 | Windows x64 DLL·LIB, 선언 헤더, Community 갤러리와 C·Win32·MFC 실행 파일 및 MIT 예제 소스 |
-| **내부 검증 완료** | Community Preview 1 | 테마 9종, 버튼 상태 조합 576개, C API 3개, C11·C++14 예제, AI용 API 색인과 DLL 내보내기 목록 대조 |
-| **개발 완료** | Phase 0.3 · API 메타데이터 자동 생성 | 빌드할 때 공개 C 헤더에서 함수와 인자, 구조체 배치, 플래그를 추출해 AI용 색인을 만듭니다. Windows x64에서 컴파일러와 DLL로 검증했습니다. |
-| **시연** | Industrial UI v0.1.68 | MFC 컨트롤과 도킹, 데이터 그리드, 실시간 차트, SPC 관리도, 히트맵·등고선·3D 표면. 이 기능들은 첫 무료 ZIP에 포함되지 않습니다. |
+## AI-assisted development
 
-### 다음에 무엇이 달라지나요?
+The download includes `AGENTS.md`, a machine-readable API index in `ai/sdk-index.json` and a C++14 verification program in `ai/inspect.cpp`. Try asking your coding assistant to apply a theme to a single dialog, preserve its message handlers and run the MFC smoke test.
 
-| 단계 | 개발 목표 | 개발자가 할 수 있는 일 |
-|:---|:---|:---|
-| **Phase 0.4** | SDK 명령줄 도구와 프로젝트 생성기 | 샘플 프로젝트를 생성하고 빌드와 실행 검사를 명령줄에서 반복합니다. |
-| **Phase 0.5** | AI 에이전트용 작업 지침과 MCP 연동 | 에이전트에서 지원 기능을 검색하고 예제를 찾아 생성한 코드를 검증합니다. |
-| **Phase 1** | 공통 기반과 모듈 구조 정비 | 기존 MFC 프로젝트에 필요한 모듈을 선택하고 의존성과 호환 범위를 확인합니다. |
+## Full product gallery
 
-**MFC 지원 확대 후보**는 기존 대화상자의 버튼·입력창·콤보박스에 테마를 연결하는 예제, 도킹·데이터 그리드의 단계별 도입 가이드, Visual Studio 버전별 호환성 검증입니다.
+These development screenshots show additional features outside the Community download. They use simulated inspection data.
 
-Phase 번호는 개발 단계입니다. 출시일과 무료·상용 기능 구분은 각 릴리스에서 확정합니다. 우선 지원이 필요한 컨트롤이나 Visual Studio 버전이 있다면 [Issues](https://github.com/4DMINE-Labs/IndustrialSDK/issues)에 알려 주세요.
+![Full Industrial UI component gallery](images/gallery.png)
 
-## 사용 조건과 문의
+| Docking workspace | Inspection grid |
+|---|---|
+| ![Docked measurement panels](images/docking.png) | ![Cell selection and inspection results](images/standard.png) |
+| **Signal analysis** | **Statistical process control** |
+| ![Two measurement cursors](images/chart-analysis.png) | ![Control charts and process capability](images/spc.png) |
+| **Temperature contours** | **3D surface measurements** |
+| ![Heatmap with contour lines](images/contour-overlay.png) | ![Surface plot](images/surface.png) |
 
-- [MIT 라이선스](examples/LICENSE)는 `examples/`의 소스와 빌드 스크립트에 적용됩니다.
-- SDK는 개인의 비상업적 사용과 기업 내부 평가에 무료입니다. 상업적 개발, 사내 운영과 장비 납품은 별도 계약이 필요합니다. 배포본의 `LICENSE.txt`에서 세부 조건을 확인하세요.
-- [도입 문의](https://github.com/4DMINE-Labs/IndustrialSDK/issues)에는 공개 가능한 내용만 남겨 주세요. 고객 정보나 소스 코드, 인증 키는 올리지 마세요.
+## Roadmap
 
-개발사 [4DMINE](https://github.com/4DMINE-Labs) · © 2026 4DMINE. All rights reserved.
+| Stage | Scope |
+|---|---|
+| Released · Phase 0.3–0.3.1 | API index, nine palettes, 576 button state combinations and runnable C, Win32 and MFC examples |
+| Completed · Phase 0.3.2 | Separate Community and internal full UI builds |
+| Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
+| Planned · Phase 0.4 | Command-line tools and project scaffolding |
+| Planned · Phase 0.5 | AI development guidance and MCP integration |
+| Planned · Phase 1 | Shared components and module selection |
+
+The roadmap describes development goals. Future availability and licensing may change. Share compatibility requests through [Issues](https://github.com/4DMINE-Labs/IndustrialSDK/issues) without including private project files or keys.
+
+## Usage terms
+
+Personal non-commercial use and internal technical evaluation before adoption are free. Commercial development, routine business use, equipment deployment and redistribution require separate written permission. This summary refers to the [Korean SDK terms](LICENSE.txt). The [MIT license](examples/LICENSE) covers only the example sources and build files.
+
+© 2026 4DMINE. All rights reserved.

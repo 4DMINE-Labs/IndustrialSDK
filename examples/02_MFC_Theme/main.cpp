@@ -1,95 +1,91 @@
-// 4DMINE | MIT example. Consumer code only.
+// 4DMINE | MIT example. Standard MFC dialog and resource controls.
 #include <afxwin.h>
+#include <cmath>
+#include <initializer_list>
 #include <MineUI.h>
 
-static COLORREF color(uint32_t c) { return RGB(c >> 16, c >> 8, c); }
-
 class Inspection : public CDialog {
-    MineThemeV1 palette{};
-    uint32_t theme = 0;
-    bool fail = false;
-    CBrush background;
-    CFont valueFont;
+    CFont font;
+    bool inspected = false;
 
-    bool apply(uint32_t index) {
-        MineThemeV1 next{};
-        if (!MineGetThemeV1(index, &next)) return false;
-        theme = index;
-        palette = next;
-        background.DeleteObject();
-        if (!background.CreateSolidBrush(color(palette.window))) return false;
-        SetDlgItemText(113, palette.name);
-        RedrawWindow(nullptr, nullptr, RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_ERASE);
-        return true;
+    bool verify() {
+        HWND h = GetSafeHwnd();
+        if (MineApplyDialogThemeV1(nullptr, 0) || MineApplyDialogThemeV1(h, MineThemeCountV1()) ||
+            MineApplyDialogThemeV1(GetDlgItem(113)->GetSafeHwnd(), 0)) return false;
+        CClientDC screen(this);
+        CDC dc;
+        CBitmap bitmap;
+        if (!dc.CreateCompatibleDC(&screen) || !bitmap.CreateCompatibleBitmap(&screen, 640, 480)) return false;
+        auto old = dc.SelectObject(&bitmap);
+        bool ok = true;
+        for (uint32_t i = 0; i < MineThemeCountV1(); ++i) {
+            SendDlgItemMessage(115, CB_SETCURSEL, i);
+            SendMessage(WM_COMMAND, MAKEWPARAM(115, CBN_SELCHANGE), (LPARAM)GetDlgItem(115)->m_hWnd);
+            MineThemeV1 p{};
+            ok = ok && MineGetThemeV1(i, &p);
+            SendMessage(WM_ERASEBKGND, (WPARAM)dc.m_hDC);
+            ok = ok && dc.GetPixel(0,0) == RGB(p.window >> 16, p.window >> 8, p.window);
+            SendMessage(WM_CTLCOLOREDIT, (WPARAM)dc.m_hDC, (LPARAM)GetDlgItem(113)->m_hWnd);
+            ok = ok && dc.GetBkColor() == RGB(p.surface >> 16, p.surface >> 8, p.surface);
+            for (int id : {115, 116, 120}) {
+                dc.SetPixel(2,2,RGB(1,2,3));
+                SendDlgItemMessage(id, WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
+                ok = ok && dc.GetPixel(2,2) != RGB(1,2,3);
+            }
+        }
+        dc.SelectObject(old);
+        SendDlgItemMessage(120, BM_CLICK);
+        CString result;
+        GetDlgItemText(111, result);
+        if (result != L"PASS") return false;
+        SendDlgItemMessage(116, BM_CLICK);
+        SendDlgItemMessage(120, BM_CLICK);
+        GetDlgItemText(111, result);
+        return ok && inspected && result == L"FAIL" && IsDlgButtonChecked(116) &&
+               MineDetachDialogThemeV1(h) && !MineDetachDialogThemeV1(h) &&
+               MineApplyDialogThemeV1(h, 0) && IsDlgButtonChecked(116);
     }
+
     BOOL OnInitDialog() override {
         CDialog::OnInitDialog();
-        if (!apply(0)) { EndDialog(-1); return TRUE; }
-        valueFont.CreatePointFont(180, L"Segoe UI");
-        GetDlgItem(111)->SetFont(&valueFont);
-        SetDlgItemText(111, L"12.02 mm     PASS");
-        if (test) {
-            SendDlgItemMessage(120, BM_CLICK);
-            for (uint32_t i = 1; i < MineThemeCountV1(); ++i) {
-                SendDlgItemMessage(121, BM_CLICK);
-                if (theme != i) { EndDialog(-1); return TRUE; }
-            }
-            EndDialog(fail && theme == 8 ? IDOK : -1);
+        for (uint32_t i = 0; i < MineThemeCountV1(); ++i) {
+            MineThemeV1 p{};
+            if (!MineGetThemeV1(i, &p)) { EndDialog(-1); return TRUE; }
+            SendDlgItemMessage(115, CB_ADDSTRING, 0, (LPARAM)p.name);
         }
+        SendDlgItemMessage(115, CB_SETCURSEL, 0);
+        SetDlgItemText(113, L"12.04");
+        font.CreatePointFont(160, L"Segoe UI");
+        GetDlgItem(111)->SetFont(&font);
+        if (!MineApplyDialogThemeV1(GetSafeHwnd(), 0)) { EndDialog(-1); return TRUE; }
+        if (test) EndDialog(verify() ? IDOK : -1);
         return TRUE;
     }
+    void OnOK() override {
+        CString value;
+        GetDlgItemText(113, value);
+        value.Trim();
+        wchar_t* end = nullptr;
+        double mm = wcstod(value, &end);
+        const double tolerance = IsDlgButtonChecked(116) ? 0.02 : 0.05;
+        bool valid = !value.IsEmpty() && !*end && std::isfinite(mm);
+        SetDlgItemText(111, !valid ? L"Enter a number" :
+                       std::abs(mm - 12.0) <= tolerance + 1e-10 ? L"PASS" : L"FAIL");
+        inspected = true;
+    }
     BOOL OnCommand(WPARAM w, LPARAM l) override {
-        if (LOWORD(w) == 120) {
-            fail = !fail;
-            SetDlgItemText(111, fail ? L"12.08 mm     FAIL" : L"12.02 mm     PASS");
+        if (LOWORD(w) == 115 && HIWORD(w) == CBN_SELCHANGE) {
+            auto index = SendDlgItemMessage(115, CB_GETCURSEL);
+            if (!MineApplyDialogThemeV1(GetSafeHwnd(), (uint32_t)index)) EndDialog(-1);
             return TRUE;
         }
-        if (LOWORD(w) == 121) {
-            if (!apply((theme + 1) % MineThemeCountV1())) EndDialog(-1);
-            return TRUE;
-        }
+        if (LOWORD(w) == 120 && HIWORD(w) == BN_CLICKED) { OnOK(); return TRUE; }
         return CDialog::OnCommand(w, l);
     }
-    afx_msg HBRUSH OnCtlColor(CDC* dc, CWnd* wnd, UINT kind) {
-        if (kind != CTLCOLOR_DLG && kind != CTLCOLOR_STATIC)
-            return CDialog::OnCtlColor(dc, wnd, kind);
-        const int id = wnd->GetDlgCtrlID();
-        auto ink = id == 111 ? (fail ? palette.error : palette.success)
-                            : id == 112 ? palette.secondary : palette.text;
-        dc->SetTextColor(color(ink));
-        dc->SetBkColor(color(palette.window));
-        return (HBRUSH)background.GetSafeHandle();
-    }
-    afx_msg void OnDrawItem(int id, LPDRAWITEMSTRUCT item) {
-        MineButtonV1 b{};
-        uint32_t flags = id == 120 ? MINE_PRIMARY : 0;
-        if (item->itemState & ODS_SELECTED) flags |= MINE_PRESSED;
-        if (item->itemState & ODS_DISABLED) flags |= MINE_DISABLED;
-        if (item->itemState & ODS_FOCUS) flags |= MINE_FOCUS;
-        if (!MineGetButtonV1(theme, flags, &b)) return;
-        CDC* dc = CDC::FromHandle(item->hDC);
-        int saved = dc->SaveDC();
-        CRect area(item->rcItem);
-        dc->FillSolidRect(area, color(b.fill));
-        dc->Draw3dRect(area, color(b.border), color(b.border));
-        dc->SetBkMode(TRANSPARENT);
-        dc->SetTextColor(color(b.ink));
-        CString label;
-        GetDlgItemText(id, label);
-        dc->DrawText(label, area, DT_SINGLELINE | DT_VCENTER | DT_CENTER);
-        if (flags & MINE_FOCUS) { area.DeflateRect(4, 4); dc->DrawFocusRect(area); }
-        dc->RestoreDC(saved);
-    }
-    DECLARE_MESSAGE_MAP()
 public:
     bool test;
     explicit Inspection(bool testing) : CDialog(101), test(testing) {}
 };
-
-BEGIN_MESSAGE_MAP(Inspection, CDialog)
-    ON_WM_CTLCOLOR()
-    ON_WM_DRAWITEM()
-END_MESSAGE_MAP()
 
 class InspectionApp : public CWinApp {
     int code = 1;

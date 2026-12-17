@@ -1,0 +1,136 @@
+# Industrial UI
+
+[English](README.md) · **한국어** · Windows x64 · 0.1.68-preview.2
+
+**검증된 MFC 코드는 그대로, 검사 화면은 더 선명하게.**
+
+Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현대화하는 Industrial SDK의 Windows UI 라이브러리입니다. 장비 제어와 검사 알고리즘을 유지하면서, 자주 쓰는 대화상자 하나부터 개선할 수 있습니다.
+
+**AI 개발 에이전트와 함께 쓸 수 있도록 설계했습니다.** Community Preview는 API 목록과 실행 가능한 예제를 제공해, 생성된 코드가 실제 SDK와 맞는지 확인할 수 있습니다.
+
+**[Community Preview 2 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.2/downloads/4DMINE-IndustrialUI-0.1.68-preview.2-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.2-win-x64.zip.sha256)
+
+코드 서명이 없는 프리뷰입니다. ZIP 전체를 풀고 **`bin/CommunityGallery.exe`** 를 실행하세요. Visual Studio 없이 테마 9종과 버튼 상태별 색상을 비교할 수 있습니다. 숫자 1~9로 테마를 선택하고 F1로 Win32, F2로 MFC 예제를 열어 보세요.
+
+> 아래 이미지는 전체 제품의 개발 화면입니다. Community 갤러리에는 테마와 버튼 색상, 기본 MFC 대화상자 예제가 포함됩니다. 도킹, 그리드, 차트, Vision 기능은 포함되지 않습니다.
+
+[![Industrial UI 컴포넌트 갤러리 — 기본 컨트롤, 데이터 그리드, MFC 도킹, 이벤트 로그, 실시간 차트, 히트맵](images/gallery.png)](images/gallery.png)
+
+**[개발 로드맵](#roadmap)　·　[MFC 화면 개선](#mfc)　·　[AI 개발 가이드](#ai)　·　[테마 9종 비교](#themes)　·　[Win32 예제](examples/preview.c)　·　[릴리스](https://github.com/4DMINE-Labs/IndustrialSDK/releases)**
+
+**직접 연결하기**　[공개 선언 헤더](include/MineUI.h)를 포함하고 `lib/MineUI.lib`를 링크한 뒤 `bin/MineUI.dll`을 실행 파일 옆에 두세요. [C 콘솔](examples/01_HelloWorld/main.c)과 [MFC 대화상자](examples/02_MFC_Theme/main.cpp) 예제에서 사용법을 확인할 수 있습니다.
+
+<a id="mfc"></a>
+## 대화상자에 테마 적용하기
+
+`MineUI.h`를 포함하고 `CDialog::OnInitDialog()` 호출 후 아래 코드를 실행합니다. [검사 예제](examples/02_MFC_Theme/main.cpp)에서 허용오차를 바꾸고 검사 버튼을 누르면 기존 메시지 처리를 확인할 수 있습니다. 기본 입력값 12.04 mm에서 Run inspection을 누르면 PASS가 표시됩니다. Tight tolerance를 체크한 뒤 다시 누르면 FAIL로 바뀝니다.
+
+```cpp
+if (!MineApplyDialogThemeV1(GetSafeHwnd(), 0)) {
+    TRACE(_T("Theme unavailable\n"));
+}
+```
+
+UI 스레드에서 0~8번 테마를 선택하세요. 다른 번호로 다시 호출하면 입력값과 체크 상태를 유지합니다. 기본 Unicode 대화상자의 배경과 바로 아래에 있는 일반 텍스트 버튼, Edit, 드롭다운 목록형 ComboBox(`CBS_DROPDOWNLIST`), CheckBox를 지원합니다. Edit는 글자색과 배경색이 변경됩니다. 제목 표시줄과 기본 테두리 등 일부 요소는 Windows가 그립니다. 소유자 그리기 컨트롤은 직접 처리하세요.
+
+동적으로 컨트롤을 추가했다면 다시 적용합니다. 기본 외관으로 돌릴 때는 `MineDetachDialogThemeV1(GetSafeHwnd())`를 호출합니다. 창이 종료되면 자동 해제됩니다. 컨트롤의 부모를 바꾸거나 DLL을 먼저 언로드할 때는 그 전에 해제하세요. 두 함수 모두 성공하면 1, 실패하면 0을 반환합니다.
+
+## 기존 MFC 프로젝트에서 시작하세요
+
+검사 항목이 늘면서 카메라 영상은 작아지고, 불량 원인을 찾으려면 여러 창을 오가게 됩니다. 이때 프로그램 전체를 다시 만들 필요가 있을까요?
+
+Industrial UI는 익숙한 Visual C++ 프로젝트 안에서 **기존 컨트롤을 확장하거나 필요한 부분에 새 컨트롤을 추가**할 수 있도록 설계했습니다.
+
+| 바꾸고 싶은 화면 | MFC에서 적용하는 방법 |
+|:---|:---|
+| 작업자가 매일 쓰는 설정 창 | 기존 대화상자 리소스와 컨트롤 ID를 유지하고 버튼, 입력창, 콤보박스에 공통 테마를 연결합니다. |
+| 카메라 영상이 좁아진 검사 창 | MFC 도킹 패널에 속성과 결과를 배치합니다. 설정할 때는 패널을 펼치고 검사 중에는 숨겨 영상 공간을 확보합니다. |
+| 숫자만 길게 늘어선 측정 결과 | 기존 검사 결과를 데이터 그리드와 차트에 연결해 불합격 항목과 측정값의 변화를 한 화면에서 확인합니다. |
+
+직접 그리는 버튼은 `MineGetButtonV1`으로 색상을 조회할 수 있습니다.
+
+대화상자와 도킹 패널을 확장하는 MFC 클래스는 아래 전체 제품 시연에 사용했습니다. 이 클래스들은 공유 MFC·Unicode·C++20 환경을 기준으로 하며, 구형 Visual Studio에서의 호환성은 아직 검증하지 않았습니다.
+
+## 검사 화면 갤러리
+
+Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다. **아래 기능은 전체 제품의 시연 범위이며, Community Preview 2는 테마 조회와 기본 MFC 컨트롤 테마 적용을 지원합니다.**
+
+| 도킹 레이아웃 | 검사 데이터 그리드 |
+|:---|:---|
+| [![도킹된 프로젝트 및 속성 패널과 플랜지 검사 결과](images/docking.png)](images/docking.png) | [![측정값 셀 선택, 열 정렬과 판정 목록](images/standard.png)](images/standard.png) |
+| 도면에서 빨간색으로 표시한 홀과 하단의 불합격 항목을 함께 확인합니다. | 검사 항목별 측정값을 정렬하고 셀을 선택해 편집합니다. |
+
+| 실시간 신호 분석 | SPC 공정 관리 |
+|:---|:---|
+| [![센서 두 채널의 파형과 A·B 측정 커서](images/chart-analysis.png)](images/chart-analysis.png) | [![I-MR 관리도와 규격 이탈 지점, 공정능력 지수](images/spc.png)](images/spc.png) |
+| 두 커서 사이의 시간차와 센서별 신호 변화를 읽습니다. | 관리도에서 이상 지점을 찾고 Cp·Cpk·Pp·Ppk를 확인합니다. |
+
+| 열 분포와 등고선 | 3D 표면 측정 |
+|:---|:---|
+| [![온도 구간별 등고선을 겹쳐 표시한 히트맵](images/contour-overlay.png)](images/contour-overlay.png) | [![81×49 높이 데이터의 3D 표면과 밀리미터 색상 범례](images/surface.png)](images/surface.png) |
+| 같은 온도의 지점을 선으로 연결해 고온 영역의 경계를 살펴봅니다. | 표면을 회전하고 확대해 높이 차이를 밀리미터 단위로 확인합니다. |
+
+<a id="ai"></a>
+## AI와 함께 개발하기
+
+지금은 [공개 Win32 예제](examples/preview.c)를 열고 코딩 에이전트에 이렇게 요청해 보세요.
+
+> 테마가 바뀔 때 버튼 색상이 어떻게 결정되는지 설명해 줘. `MineGetButtonV1`을 호출하는 부분을 찾아 기본·호버·누름·비활성 상태의 플래그를 표로 정리해 줘.
+
+**Community Preview ZIP**에는 코드 작성부터 검증까지 이어지는 자료가 들어 있습니다.
+
+| 작업 | SDK에서 확인할 자료 |
+|:---|:---|
+| 사용 가능한 기능 찾기 | `ai/sdk-index.json`에서 함수 원형, 인자 범위, 반환값과 실패 원인 후보를 조회합니다. |
+| 프로젝트에 연결하기 | `AGENTS.md`의 빌드 절차와 `include/MineUI.h`의 실제 선언을 대조합니다. |
+| 생성한 코드 검증하기 | `ai/inspect.cpp`와 `examples/preview.c`를 창 없이 실행해 결과를 비교합니다. |
+
+Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, 범위를 벗어난 테마 번호가 거부되는지 확인합니다.
+
+```text
+9 themes; accent=95A8FF; invalid index rejected
+```
+
+<a id="themes"></a>
+## Community Preview 2 · 테마 9종
+
+기존 C, C++ 및 MFC 프로젝트에서 테마 색상과 버튼 상태별 색상을 조회할 수 있습니다. 아래 비교표는 각 테마의 실제 강조색, 성공·경고·오류 색상과 기본 버튼 색상을 보여 줍니다.
+
+![Dark, Midnight Blue, Graphite, Slate, Mist, Sage, Linen, Light, High Contrast 테마 비교표](images/themes.svg)
+
+### 예제 실행
+
+**예제 다시 빌드하기**　Windows SDK가 설치된 Visual Studio x64 Native Tools 명령 프롬프트에서 압축을 푼 폴더 또는 저장소 루트로 이동하세요. `examples\build.cmd`로 C 콘솔과 Win32 예제를 빌드합니다. MFC 구성 요소가 설치되어 있다면 `examples\build.cmd --mfc`로 MFC 예제까지 빌드할 수 있습니다. 검증 환경은 MSVC v143 x64 Release입니다.
+
+<a id="roadmap"></a>
+## 개발 로드맵
+
+### 지금 어디까지 왔나요?
+
+| 상태 | 범위 | 확인할 수 있는 내용 |
+|:---|:---|:---|
+| **공개** | Phase 0.3.3 · Community Preview 2 | Windows x64 DLL·LIB, 선언 헤더, Community 갤러리와 C·Win32·MFC 실행 파일 및 MIT 예제 소스 |
+| **내부 검증 완료** | Community Preview 2 | 테마 9종, 버튼 상태 조합 576개, C API 5개, C11·C++14 예제, AI용 API 색인과 DLL 내보내기 목록 대조 |
+| **개발 완료** | Phase 0.3.2 · 에디션 분리 | Community 배포 기능과 전체 제품 내부 빌드를 구분합니다. |
+| **개발 완료** | Phase 0.3 · API 메타데이터 자동 생성 | 빌드할 때 공개 C 헤더에서 함수와 인자, 구조체 배치, 플래그를 추출해 AI용 색인을 만듭니다. Windows x64에서 컴파일러와 DLL로 검증했습니다. |
+| **시연** | Industrial UI v0.1.68 | MFC 컨트롤과 도킹, 데이터 그리드, 실시간 차트, SPC 관리도, 히트맵·등고선·3D 표면. 도킹과 고급 시각화 등은 이번 ZIP에 포함되지 않습니다. |
+
+### 다음에 무엇이 달라지나요?
+
+| 단계 | 개발 목표 | 개발자가 할 수 있는 일 |
+|:---|:---|:---|
+| **Phase 0.4** | SDK 명령줄 도구와 프로젝트 생성기 | 샘플 프로젝트를 생성하고 빌드와 실행 검사를 명령줄에서 반복합니다. |
+| **Phase 0.5** | AI 에이전트용 작업 지침과 MCP 연동 | 에이전트에서 지원 기능을 검색하고 예제를 찾아 생성한 코드를 검증합니다. |
+| **Phase 1** | 공통 기반과 모듈 구조 정비 | 기존 MFC 프로젝트에 필요한 모듈을 선택하고 의존성과 호환 범위를 확인합니다. |
+
+**MFC 지원 확대 후보**는 도킹·데이터 그리드의 단계별 도입 가이드, Visual Studio 버전별 호환성 검증입니다.
+
+Phase 번호는 개발 단계입니다. 출시일과 무료·상용 기능 구분은 각 릴리스에서 확정합니다. 우선 지원이 필요한 컨트롤이나 Visual Studio 버전이 있다면 [Issues](https://github.com/4DMINE-Labs/IndustrialSDK/issues)에 알려 주세요.
+
+## 사용 조건과 문의
+
+- [MIT 라이선스](examples/LICENSE)는 `examples/`의 소스와 빌드 스크립트에 적용됩니다.
+- SDK는 개인 비상업적 사용과 기업의 도입 전 내부 기술 평가에만 무료입니다. 상업적 개발, 사내 운영과 장비 납품은 별도 계약이 필요합니다. [이용 조건](LICENSE.txt)에서 세부 조건을 확인하세요.
+- [도입 문의](https://github.com/4DMINE-Labs/IndustrialSDK/issues)에는 공개 가능한 내용만 남겨 주세요. 고객 정보나 소스 코드, 인증 키는 올리지 마세요.
+
+개발사 [4DMINE](https://github.com/4DMINE-Labs) · © 2026 4DMINE. All rights reserved.

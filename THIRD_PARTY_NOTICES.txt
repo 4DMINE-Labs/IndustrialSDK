@@ -1,4 +1,4 @@
-Industrial UI Community Preview 1 | Windows x64
+Industrial UI Community Preview 2 | Windows x64
 4DMINE 자체 테마 코드, 공개 API 및 MIT 예제가 포함됩니다.
 Microsoft Visual C++ 런타임 일부가 정적으로 연결되며 MfcTheme.exe에는 MFC가 정적으로 연결됩니다.
 Windows 시스템 DLL은 패키지에 포함하지 않습니다.
