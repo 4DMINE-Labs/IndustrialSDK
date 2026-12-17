@@ -77,6 +77,12 @@ These development screenshots show additional features outside the Community dow
 
 ![Full Industrial UI component gallery](images/gallery.png)
 
+### Native MFC ribbon · Development preview
+
+Start a simulated inspection, toggle grid lines and limits, or move the measurement cursor. The Inspection and View tabs share command states with the Quick Access Toolbar. The ribbon follows all nine theme presets. This demo is outside the Community Preview 4 download.
+
+![MFC ribbon with inspection commands and a simulated surface profile](images/native-ribbon.png)
+
 | Docking workspace | Inspection grid |
 |---|---|
 | ![Docked measurement panels](images/docking.png) | ![Cell selection and inspection results](images/standard.png) |
@@ -95,7 +101,8 @@ These development screenshots show additional features outside the Community dow
 | Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
 | Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
 | Internal · Phase 0.3.6 | The ribbon model shares commands across tabs, groups, split buttons and Quick Access. It handles shortcuts, toggle states and contextual tabs. Community Preview 4 does not include a ribbon. |
-| Planned · Phase 0.3.7 | Connect the model to the native MFC ribbon and apply themes. |
+| Internal · Phase 0.3.7 | Native MFC ribbon with themed tabs, command groups, a theme split button and contextual cursor tools. |
+| Planned · Phase 0.3.8 | Build a custom ribbon using the same command model. |
 | Planned · Phase 0.4 | Command-line tools and project scaffolding |
 | Planned · Phase 0.5 | AI development guidance and MCP integration |
 | Planned · Phase 1 | Shared components and module selection |
