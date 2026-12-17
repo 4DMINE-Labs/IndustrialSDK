@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="324" viewBox="0 0 1050 324">
+  <title>4DMINE Industrial UI · Theme palettes</title>
+  <desc>Theme name, accent color, status colors and primary button for all nine presets.</desc>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g transform="translate(0 0)">
+      <rect x="1" y="1" width="340" height="98" rx="10" fill="#151517" stroke="#49494f"/>
+      <text x="21" y="37" font-size="21" font-weight="600" fill="#f4f4f5">Dark</text>
+      <text x="21" y="74" font-size="16" font-family="Consolas, monospace" fill="#ababb5">#95A8FF</text>
+      <circle cx="121" cy="68" r="6" fill="#62d6a1"/><circle cx="141" cy="68" r="6" fill="#f5c368"/><circle cx="161" cy="68" r="6" fill="#ff858e"/>
+      <rect x="204" y="28" width="116" height="44" rx="6" fill="#95a8ff"/>
+      <path d="M228 43v14l12-7z" fill="#11142a"/>
+      <text x="251" y="56" font-size="17" font-weight="600" fill="#11142a">Start</text>
+    </g>
+    <g transform="translate(354 0)">
+      <rect x="1" y="1" width="340" height="98" rx="10" fill="#09132b" stroke="#49689e"/>
+      <text x="21" y="37" font-size="21" font-weight="600" fill="#f0f6ff">Midnight Blue</text>
+      <text x="21" y="74" font-size="16" font-family="Consolas, monospace" fill="#b0c3ed">#94BBFF</text>
+      <circle cx="121" cy="68" r="6" fill="#68edbc"/><circle cx="141" cy="68" r="6" fill="#ffcc72"/><circle cx="161" cy="68" r="6" fill="#ff93aa"/>
+      <rect x="204" y="28" width="116" height="44" rx="6" fill="#94bbff"/>
+      <path d="M228 43v14l12-7z" fill="#071b39"/>
+      <text x="251" y="56" font-size="17" font-weight="600" fill="#071b39">Start</text>
+    </g>
+    <g transform="translate(708 0)">
+      <rect x="1" y="1" width="340" height="98" rx="10" fill="#232324" stroke="#696969"/>
+      <text x="21" y="37" font-size="21" font-weight="600" fill="#f9f8f5">Graphite</text>
+      <text x="21" y="74" font-size="16" font-family="Consolas, monospace" fill="#c4c3c0">#FFBB66</text>
+      <circle cx="121" cy="68" r="6" fill="#87dfa6"/><circle cx="141" cy="68" r="6" fill="#ffda86"/><circle cx="161" cy="68" r="6" fill="#ff8981"/>
+      <rect x="204" y="28" width="116" height="44" rx="6" fill="#ffbb66"/>
+      <path d="M228 43v14l12-7z" fill="#251700"/>
+      <text x="251" y="56" font-size="17" font-weight="600" fill="#251700">Start</text>
+    </g>
+    <g transform="translate(0 112)">
+      <rect x="1" y="1" width="340" height="98" rx="10" fill="#151d26" stroke="#52687f"/>
+      <text x="21" y="37" font-size="21" font-weight="600" fill="#f3f7fc">Slate</text>
+      <text x="21" y="74" font-size="16" font-family="Consolas, monospace" fill="#b1c3d6">#56DFED</text>
+      <circle cx="121" cy="68" r="6" fill="#57e6a6"/><circle cx="141" cy="68" r="6" fill="#ffce67"/><circle cx="161" cy="68" r="6" fill="#ff8390"/>
+      <rect x="204" y="28" width="116" height="44" rx="6" fill="#56dfed"/>
+      <path d="M228 43v14l12-7z" fill="#08212d"/>
+      <text x="251" y="56" font-size="17" font-weight="600" fill="#08212d">Start</text>
+    </g>
+    <g transform="translate(354 112)">
+      <rect x="1" y="1" width="340" height="98" rx="10" fill="#181a1d" stroke="#464b52"/>
+      <text x="21" y="37" font-size="21" font-weight="600" fill="#e2e5e8">Mist</text>
+      <text x="21" y="74" font-size="16" font-family="Consolas, monospace" fill="#a7adb5">#95AFC4</text>
+      <circle cx="121" cy="68" r="6" fill="#7dcca4"/><circle cx="141" cy="68" r="6" fill="#e8bf78"/><circle cx="161" cy="68" r="6" fill="#f38c90"/>
+      <rect x="204" y="28" width="116" height="44" rx="6" fill="#95afc4"/>
+      <path d="M228 43v14l12-7z" fill="#111a22"/>
+      <text x="251" y="56" font-size="17" font-weight="600" fill="#111a22">Start</text>
+    </g>
+    <g transform="translate(708 112)">
+      <rect x="1" y="1" width="340" height="98" rx="10" fill="#181b1a" stroke="#444d48"/>
+      <text x="21" y="37" font-size="21" font-weight="600" fill="#e1e6e3">Sage</text>
+      <text x="21" y="74" font-size="16" font-family="Consolas, monospace" fill="#a6b0aa">#94B5A6</text>
+      <circle cx="121" cy="68" r="6" fill="#7dcca4"/><circle cx="141" cy="68" r="6" fill="#e8bf78"/><circle cx="161" cy="68" r="6" fill="#f38c90"/>
+      <rect x="204" y="28" width="116" height="44" rx="6" fill="#94b5a6"/>
+      <path d="M228 43v14l12-7z" fill="#10201a"/>
+      <text x="251" y="56" font-size="17" font-weight="600" fill="#10201a">Start</text>
+    </g>
+    <g transform="translate(0 224)">
+      <rect x="1" y="1" width="340" height="98" rx="10" fill="#1c1b1a" stroke="#504b46"/>
+      <text x="21" y="37" font-size="21" font-weight="600" fill="#e7e3dd">Linen</text>
+      <text x="21" y="74" font-size="16" font-family="Consolas, monospace" fill="#b2aca4">#C0AC93</text>
+      <circle cx="121" cy="68" r="6" fill="#7dcca4"/><circle cx="141" cy="68" r="6" fill="#e8bf78"/><circle cx="161" cy="68" r="6" fill="#f38c90"/>
+      <rect x="204" y="28" width="116" height="44" rx="6" fill="#c0ac93"/>
+      <path d="M228 43v14l12-7z" fill="#211b14"/>
+      <text x="251" y="56" font-size="17" font-weight="600" fill="#211b14">Start</text>
+    </g>
+    <g transform="translate(354 224)">
+      <rect x="1" y="1" width="340" height="98" rx="10" fill="#e7edf3" stroke="#8093ac"/>
+      <text x="21" y="37" font-size="21" font-weight="600" fill="#142337">Light</text>
+      <text x="21" y="74" font-size="16" font-family="Consolas, monospace" fill="#405572">#005D84</text>
+      <circle cx="121" cy="68" r="6" fill="#006345"/><circle cx="141" cy="68" r="6" fill="#834600"/><circle cx="161" cy="68" r="6" fill="#ac1537"/>
+      <rect x="204" y="28" width="116" height="44" rx="6" fill="#005d84"/>
+      <path d="M228 43v14l12-7z" fill="#ffffff"/>
+      <text x="251" y="56" font-size="17" font-weight="600" fill="#ffffff">Start</text>
+    </g>
+    <g transform="translate(708 224)">
+      <rect x="1" y="1" width="340" height="98" rx="10" fill="#000000" stroke="#ffffff"/>
+      <text x="21" y="37" font-size="21" font-weight="600" fill="#ffffff">High Contrast</text>
+      <text x="21" y="74" font-size="16" font-family="Consolas, monospace" fill="#ffffff">#FFFF00</text>
+      <circle cx="121" cy="68" r="6" fill="#00ff80"/><circle cx="141" cy="68" r="6" fill="#ffff00"/><circle cx="161" cy="68" r="6" fill="#ff8080"/>
+      <rect x="204" y="28" width="116" height="44" rx="6" fill="#ffff00"/>
+      <path d="M228 43v14l12-7z" fill="#000000"/>
+      <text x="251" y="56" font-size="17" font-weight="600" fill="#000000">Start</text>
+    </g>
+  </g>
+</svg>
