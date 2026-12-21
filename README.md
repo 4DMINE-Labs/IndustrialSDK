@@ -173,33 +173,58 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 
 ## Roadmap
 
+**Current download · Community Preview 4** (`0.1.68-preview.4`, Windows x64). Preview numbers identify downloadable builds. Phase numbers track development milestones. An internal milestone does not add features to the current download.
+
+### Community releases
+
+| Release | Package version | Added in this release |
+|---|---|---|
+| Preview 1 | `0.1.68-preview.1` | Nine themes, button state colors, API index and runnable examples |
+| Preview 2 | `0.1.68-preview.2` | Attach and remove themes on existing MFC dialogs |
+| Preview 3 | `0.1.68-preview.3` | TreeView, ListCtrl and TabControl |
+| **Preview 4** | `0.1.68-preview.4` | GroupBox, RadioButton, ProgressBar and Slider, bringing the total to 12 MFC controls |
+
+Preview 4 checks cover 576 button state combinations, C11 and C++14 examples, and the five exported DLL functions against the API index.
+
+### Development milestones
+
+| Phase | Result |
+|---|---|
+| Phase 0.3 | Generate the API index from public C declarations |
+| Phase 0.3.1 | Package the SDK, gallery and C, Win32 and MFC examples for Preview 1 |
+| Phase 0.3.2 | Separate Community and internal full UI builds |
+| Phase 0.3.3 | Add MFC dialog theme attachment and removal in Preview 2, bringing the C API to five functions |
+| Phase 0.3.4 | Extend native tree, list and tab theming in Preview 3 |
+| Phase 0.3.5 | Expand to 12 MFC controls in Preview 4 with the same five functions |
+
+### Internal development · Not included in Preview 4
+
 | Stage | Scope |
 |---|---|
-| Released · Phase 0.3–0.3.1 | API index, nine palettes, 576 button state combinations and runnable C, Win32 and MFC examples |
-| Completed · Phase 0.3.2 | Separate Community and internal full UI builds |
-| Released · Phase 0.3.3 | Five C functions including MFC dialog theme attachment and removal |
-| Released · Phase 0.3.4 | Native TreeView, ListCtrl and TabControl theming with the same five exported functions |
-| Released · Phase 0.3.5 | Four more standard MFC controls, 12 in total, with no new DLL exports |
-| Internal · Phase 0.3.20 | Shared tooltips and F1 help for MFC controls and overlays, with contextual targets such as tree nodes and grid cells. |
-| Internal · Phase 0.3.19 | Illustrated command tooltips, explanations for unavailable actions and contextual F1 help. |
-| Internal · Phase 0.3.18 | Ribbon gallery with live previews, keyboard selection and custom thumbnails. |
-| Internal · Phase 0.3.17 | Backstage view, recent files, inspection projects and host-defined action pages. |
-| Internal · Phase 0.3.16 | Responsive ribbon layout, priority-based group collapse and popup menus. |
-| Internal · Phase 0.3.15 | Navigate the ribbon with Alt, edit field values and customize access keys per profile. |
-| Internal · Phase 0.3.14 | Search ribbon commands by name or location and run them from the keyboard. |
-| Internal · Phase 0.3.13 | Create, rename and delete tabs and groups, drag to reorder, and switch between named profiles. |
-| Internal · Phase 0.3.12 | Ribbon customization, per-user layout files, automatic restore and factory defaults. |
-| Internal · Phase 0.3.11 | Movable overlay ribbon with adjustable opacity, automatic collapse and shared inspection commands. |
-| Internal · Phase 0.3.10 | Native MFC and custom ribbon galleries for simulated surface inspection, with linked height maps, line profiles and tolerance checks. |
-| Internal · Phase 0.3.9 | Native and custom ribbons share input validation and command state. The custom layout supports one to three rows per column. |
-| Internal · Phase 0.3.8 | Custom ribbon with theme overrides, keyboard navigation and an overflow menu. |
-| Internal · Phase 0.3.7 | Native MFC ribbon with themed tabs, command groups, a theme split button and contextual cursor tools. |
 | Internal · Phase 0.3.6 | Shared commands for tabs, groups, split buttons, Quick Access and keyboard shortcuts. |
-| Planned · Phase 0.4 | Command-line tools and project scaffolding |
-| Planned · Phase 0.5 | AI development guidance and MCP integration |
-| Planned · Phase 1 | Shared components and module selection |
+| Internal · Phase 0.3.7 | Native MFC ribbon with themed tabs, command groups, a theme split button and contextual cursor tools. |
+| Internal · Phase 0.3.8 | Custom ribbon with theme overrides, keyboard navigation and an overflow menu. |
+| Internal · Phase 0.3.9 | Native and custom ribbons share input validation and command state. The custom layout supports one to three rows per column. |
+| Internal · Phase 0.3.10 | Native MFC and custom ribbon galleries for simulated surface inspection, with linked height maps, line profiles and tolerance checks. |
+| Internal · Phase 0.3.11 | Movable overlay ribbon with adjustable opacity, automatic collapse and shared inspection commands. |
+| Internal · Phase 0.3.12 | Ribbon customization, per-user layout files, automatic restore and factory defaults. |
+| Internal · Phase 0.3.13 | Create, rename and delete tabs and groups, drag to reorder, and switch between named profiles. |
+| Internal · Phase 0.3.14 | Search ribbon commands by name or location and run them from the keyboard. |
+| Internal · Phase 0.3.15 | Navigate the ribbon with Alt, edit field values and customize access keys per profile. |
+| Internal · Phase 0.3.16 | Responsive ribbon layout, priority-based group collapse and popup menus. |
+| Internal · Phase 0.3.17 | Backstage view, recent files, inspection projects and host-defined action pages. |
+| Internal · Phase 0.3.18 | Ribbon gallery with live previews, keyboard selection and custom thumbnails. |
+| Internal · Phase 0.3.19 | Illustrated command tooltips, explanations for unavailable actions and contextual F1 help. |
+| Internal · Phase 0.3.20 | Shared tooltips and F1 help for MFC controls and overlays, with contextual targets such as tree nodes and grid cells. |
 
-The roadmap describes development goals. Future availability and licensing may change. Share compatibility requests through [Issues](https://github.com/4DMINE-Labs/IndustrialSDK/issues) without including private project files or keys.
+### Areas under consideration for future releases
+
+- Command-line tools, project creation and build checks
+- AI coding guidance and MCP integration
+- Module selection, dependencies and Visual Studio compatibility
+- Step-by-step MFC docking and data grid migration guides
+
+Future availability and licensing are confirmed per release. Share compatibility requests through [Issues](https://github.com/4DMINE-Labs/IndustrialSDK/issues) without including private project files or keys.
 
 ## Usage terms
 
