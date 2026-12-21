@@ -30,6 +30,19 @@ MINE_API int MineGetButtonV1(uint32_t index, uint32_t flags, MineButtonV1* out);
    Destruction detaches automatically. Returns 1 on success, 0 on failure. */
 MINE_API int MineApplyDialogThemeV1(void* dialog, uint32_t index);
 MINE_API int MineDetachDialogThemeV1(void* dialog);
+/* Preview 6. Pass a Unicode child HWND on its UI thread. No dialog attachment required.
+   Overrides survive parent theme changes. Detach before reparenting or DLL unload.
+   Palette is copied. Set a preset first or supply a complete palette directly. */
+MINE_API int MineApplyControlThemeV1(void* control, uint32_t index);
+MINE_API int MineSetControlPaletteV1(void* control, MineThemeV1* palette);
+MINE_API int MineGetControlPaletteV1(void* control, MineThemeV1* out);
+MINE_API int MineDetachControlThemeV1(void* control);
+/* Requires an individual override. Borrowed HFONT must remain alive until reset
+   (NULL), detach or window destruction. The application owns layout and resizing. */
+MINE_API int MineSetControlFontV1(void* control, void* font);
+/* Return zero on invalid window. Scale nonnegative device-independent pixels. */
+MINE_API uint32_t MineGetWindowDpiV1(void* window);
+MINE_API uint32_t MineScaleDipV1(void* window, uint32_t dip);
 #ifdef __cplusplus
 }
 #endif

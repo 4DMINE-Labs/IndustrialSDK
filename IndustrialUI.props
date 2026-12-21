@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <IndustrialUICommunityRoot>$(MSBuildThisFileDirectory)</IndustrialUICommunityRoot>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(IndustrialUICommunityRoot)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>$(IndustrialUICommunityRoot)lib\MineUI.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="ValidateIndustrialUICommunity" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(Platform)' != 'x64'" Text="Industrial UI Community requires x64." />
+  </Target>
+  <Target Name="DeployIndustrialUICommunity" AfterTargets="Build" Condition="'$(ConfigurationType)' == 'Application'">
+    <Copy SourceFiles="$(IndustrialUICommunityRoot)bin\MineUI.dll" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

@@ -114,7 +114,50 @@ class Inspection : public CDialog {
         SendDlgItemMessage(142, WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
         return dc.GetPixel(1+unit.Height()/2,r.Height()/2)==accent;
     }
+    bool verifyOverrides() {
+        HWND dialog=GetSafeHwnd();
+        HWND edit=GetDlgItem(113)->GetSafeHwnd();
+        auto dpi=MineGetWindowDpiV1(dialog);
+        if (!dpi || MineScaleDipV1(dialog,96)!=dpi || MineGetWindowDpiV1(nullptr) ||
+            MineApplyControlThemeV1(dialog,0) || MineApplyControlThemeV1(edit,MineThemeCountV1()) ||
+            MineSetControlFontV1(edit,font.GetSafeHandle())) return false;
+        MineThemeV1 palette{}, actual{};
+        if (!MineGetThemeV1(0,&palette)) return false;
+        for (int id : {110,113,115,116,120,130,131,132,140,141,144,145}) {
+            HWND child=GetDlgItem(id)->GetSafeHwnd();
+            if (!MineApplyControlThemeV1(child,0) || !MineGetControlPaletteV1(child,&actual) ||
+                actual.accent!=palette.accent || !MineDetachControlThemeV1(child) ||
+                MineDetachControlThemeV1(child)) return false;
+        }
+        auto original=SendDlgItemMessage(113,WM_GETFONT);
+        palette.surface=0x123456;
+        if (!MineSetControlPaletteV1(edit,&palette) || !MineSetControlFontV1(edit,font.GetSafeHandle()) ||
+            SendDlgItemMessage(113,WM_GETFONT)!=(LRESULT)font.GetSafeHandle() ||
+            !MineSetControlPaletteV1(readings.m_hWnd,&palette)) return false;
+        palette.surface=0xff123456;
+        if (MineSetControlPaletteV1(edit,&palette) || !MineApplyDialogThemeV1(dialog,1) ||
+            !MineGetControlPaletteV1(edit,&actual) || actual.surface!=0x123456 ||
+            readings.GetBkColor()!=RGB(18,52,86)) return false;
+        CClientDC dc(this);
+        if (!SendMessage(WM_CTLCOLOREDIT,(WPARAM)dc.m_hDC,(LPARAM)edit) ||
+            dc.GetBkColor()!=RGB(18,52,86) || !MineDetachDialogThemeV1(dialog) ||
+            readings.GetBkColor()!=RGB(18,52,86) || !MineDetachControlThemeV1(readings.m_hWnd) ||
+            readings.GetBkColor()!=RGB(33,44,55) || !MineDetachControlThemeV1(edit) ||
+            SendDlgItemMessage(113,WM_GETFONT)!=original || MineGetControlPaletteV1(edit,&actual))
+            return false;
+        // Attach to a dynamically created control under an ordinary CWnd.
+        CWnd host;
+        CEdit dynamicEdit;
+        if (!host.CreateEx(0,AfxRegisterWndClass(0),L"",WS_CHILD,CRect(0,0,80,30),this,500) ||
+            !dynamicEdit.Create(WS_CHILD,CRect(0,0,80,30),&host,501) ||
+            !MineApplyControlThemeV1(dynamicEdit.m_hWnd,0) ||
+            !MineGetControlPaletteV1(dynamicEdit.m_hWnd,&actual)) return false;
+        dynamicEdit.DestroyWindow();
+        host.DestroyWindow();
+        return MineApplyDialogThemeV1(dialog,initial)!=0;
+    }
     bool verify() {
+        if (!verifyOverrides()) return false;
         HWND h = GetSafeHwnd();
         if (MineApplyDialogThemeV1(nullptr, 0) || MineApplyDialogThemeV1(h, MineThemeCountV1()) ||
             MineApplyDialogThemeV1(GetDlgItem(113)->GetSafeHwnd(), 0)) return false;
@@ -216,6 +259,15 @@ class Inspection : public CDialog {
         bool valid = !value.IsEmpty() && !*end && std::isfinite(mm);
         SetDlgItemText(111, !valid ? L"Enter a number" :
                        std::abs(mm - 12.0) <= tolerance + 1e-10 ? L"PASS" : L"FAIL");
+        // Use a per-control palette to keep the result legible in every theme.
+        HWND label=GetDlgItem(111)->GetSafeHwnd();
+        MineThemeV1 colors{};
+        MineDetachControlThemeV1(label);
+        if (MineGetControlPaletteV1(label,&colors)) {
+            colors.text=!valid?colors.warning:
+                std::abs(mm-12.0)<=tolerance+1e-10?colors.success:colors.error;
+            MineSetControlPaletteV1(label,&colors);
+        }
         inspected = true;
     }
     BOOL OnCommand(WPARAM w, LPARAM l) override {
@@ -224,6 +276,7 @@ class Inspection : public CDialog {
             return TRUE;
         }
         if (LOWORD(w) == 115 && HIWORD(w) == CBN_SELCHANGE) {
+            MineDetachControlThemeV1(GetDlgItem(111)->GetSafeHwnd());
             auto index = SendDlgItemMessage(115, CB_GETCURSEL);
             if (!MineApplyDialogThemeV1(GetSafeHwnd(), (uint32_t)index)) EndDialog(-1);
             return TRUE;
