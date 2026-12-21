@@ -10,6 +10,8 @@
 
 ## Native MFC ribbon and docking
 
+> **Compatibility** · Use the F3 workspace with `CWinApp` as shown in the example. A test application using `CWinAppEx` terminated during frame creation. That configuration is unsupported. Validate in a separate project before integration.
+
 Press **F3** in the gallery or run `bin/NativeWorkspace.exe`. Choose **Setup** for inspection settings, **Theme** to change the palette, or **Menu** for a native popup. Drag the Stations caption to float or dock the pane.
 
 | Application | Files |
