@@ -1,16 +1,24 @@
-# Industrial UI
+# Industrial UI · C++ MFC UI SDK
 
 [English](README.md) · **한국어** · Windows x64 · 0.1.68-preview.8
 
-**검증된 MFC 코드는 그대로, 검사 화면은 더 선명하게.**
-
-Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현대화하는 Industrial SDK의 Windows UI 라이브러리입니다. 장비 제어와 검사 알고리즘을 유지하면서, 자주 쓰는 대화상자 하나부터 개선할 수 있습니다.
-
-**AI 개발 에이전트와 함께 쓸 수 있도록 설계했습니다.** Community Preview는 API 목록과 실행 가능한 예제를 제공해, 생성된 코드가 실제 SDK와 맞는지 확인할 수 있습니다.
+기존 MFC 대화상자와 장비 제어 코드를 유지하면서 Windows 검사 화면에 다크 테마를 적용하세요. 기존 `CListCtrl`에 셀 편집을 추가하거나, 네이티브 리본과 도킹 창으로 작업 공간을 구성할 수 있습니다.
 
 **[Community Preview 8 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.8/downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip.sha256)
 
-![Community Preview 8 검사 갤러리](images/community-preview8.png)
+[릴리스 안내](https://github.com/4DMINE-Labs/IndustrialSDK/releases/tag/v0.1.68-preview.8) · [Visual Studio 연동](#내-mfc-프로젝트에-적용하기) · [AI 개발 가이드](#ai) · [로드맵](#roadmap) · [사용 조건](LICENSE.txt)
+
+**설치 없이 체험하기** · ZIP 전체를 풀고 `bin/CommunityGallery.exe`를 실행하세요. 개인 비상업적 사용과 도입 전 사내 기술 평가는 무료입니다. 상업 개발과 장비 배포에는 별도 서면 허가가 필요합니다.
+
+| 해 볼 작업 | 갤러리에서 | 예제 코드 |
+|---|---|---|
+| 테마와 검사 판정 비교 | **1–9**로 테마 선택, **T**로 허용오차 전환 | [Win32 테마](examples/preview.c) |
+| 기존 표의 측정값 편집 | **F2**로 열고 Value 셀을 두 번 클릭한 뒤 Enter 또는 Esc | [MFC DataGrid](examples/02_MFC_Theme/main.cpp) |
+| 리본과 도킹 창 사용 | **F3**으로 열고 Stations 제목을 드래그 | [MFC 작업창](examples/03_MFC_Native/main.cpp) |
+
+![산업용 검사 갤러리에서 테마와 허용오차에 따라 12.04 mm 판정이 변하는 모습](images/mfc-ui-themes.gif)
+
+시뮬레이션 측정값은 12.04 mm로 같습니다. 기준값 12.00 mm에서 허용오차를 ±0.05 mm에서 ±0.02 mm로 좁히면 판정이 바뀝니다.
 
 ## 네이티브 리본과 도킹 창
 
@@ -73,6 +81,8 @@ if (MineApplyControlThemeV1(edit, 0) && MineGetControlPaletteV1(edit, &colors)) 
 일반 CWnd 아래에서도 컨트롤별로 적용할 수 있습니다. 대화상자 테마를 바꾸거나 해제해도 개별 설정은 유지됩니다. 부모 변경이나 DLL 해제 전에 각 컨트롤에 MineDetachControlThemeV1을 호출해 상속 상태 또는 원래 상태로 되돌리세요. 팔레트는 복사됩니다. MineSetControlFontV1에 넘긴 HFONT는 nullptr로 초기화하거나 개별 테마를 해제할 때까지 앱에서 유지하세요. WM_DPICHANGED에서 MineGetWindowDpiV1과 MineScaleDipV1으로 배치를 다시 계산하세요. Community는 기본 네이티브 컨트롤 전용이며 Custom과 Overlay UI는 제외됩니다.
 
 ## Preview 8로 직접 검사해 보기
+
+![Community Preview 8 검사 갤러리](images/community-preview8.png)
 
 ZIP 전체를 새 폴더에 풀고 `bin/CommunityGallery.exe`를 실행하세요. Visual Studio 없이 **1~9** 또는 방향키로 테마를 선택하세요. **T**를 누르거나 허용 오차를 클릭하면 모의 측정값 12.04 mm가 기준 12.00 mm에서 ±0.05 mm일 때 PASS, ±0.02 mm일 때 FAIL로 바뀝니다.
 

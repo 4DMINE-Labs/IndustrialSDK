@@ -1,12 +1,24 @@
-# Industrial UI
+# Industrial UI · C++ MFC UI SDK
 
 **English** · [한국어](README.ko.md) · Community Preview 8 · 0.1.68-preview.8 · Windows x64
 
-**Modernize an MFC inspection screen while keeping the dialog resources and machine-control code you already use.** Apply a palette to a standard dialog, push buttons, edit fields, drop-down lists, checkboxes, trees, lists, tabs, group boxes, radio buttons, progress bars and sliders through the same C API.
+Add dark themes to existing MFC dialogs, turn a Win32 `CListCtrl` into an editable DataGrid, or build an inspection workspace with native MFC ribbon and docking panes. Keep your dialog resources and machine-control code.
 
-**[Download Community Preview 8 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.8/downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
+**[Download Community Preview 8 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.8/downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip.sha256)
 
-![Community Preview 8 inspection gallery](images/community-preview8.png)
+[Release notes](https://github.com/4DMINE-Labs/IndustrialSDK/releases/tag/v0.1.68-preview.8) · [Visual Studio setup](#use-in-your-own-x64-mfc-application) · [AI development guide](#ai-assisted-development) · [Roadmap](#roadmap) · [Terms](LICENSE.txt)
+
+**Try it without installing anything.** Extract the full ZIP and run `bin/CommunityGallery.exe`. Personal non-commercial use and internal pre-adoption technical evaluation are free. Commercial development and equipment deployment require separate written permission.
+
+| Try this | In the gallery | Sample code |
+|---|---|---|
+| Compare themes and inspection results | Press **1–9** to choose a theme and **T** to change tolerance | [Win32 themes](examples/preview.c) |
+| Edit a measurement in an existing list | Press **F2**, double-click a Value cell, then press Enter or Esc | [MFC DataGrid](examples/02_MFC_Theme/main.cpp) |
+| Arrange a ribbon workspace | Press **F3** and drag the Stations caption to undock the pane | [MFC workspace](examples/03_MFC_Native/main.cpp) |
+
+![Industrial UI gallery changing themes and tolerance for a simulated 12.04 mm measurement](images/mfc-ui-themes.gif)
+
+The reading stays at 12.04 mm. Tightening the tolerance around a 12.00 mm target from ±0.05 mm to ±0.02 mm changes the result from pass to fail.
 
 ## Native MFC ribbon and docking
 
@@ -69,6 +81,8 @@ if (MineApplyControlThemeV1(edit, 0) && MineGetControlPaletteV1(edit, &colors)) 
 Individual overrides also work under a regular CWnd. They survive dialog theme changes and removal. Call MineDetachControlThemeV1 on each override to restore inherited or original drawing before reparenting or unloading. The DLL copies the palette. MineSetControlFontV1 borrows an HFONT until reset with nullptr or detachment. Keep the font alive. Use MineGetWindowDpiV1 and MineScaleDipV1 to size your layout again on WM_DPICHANGED. Community covers native controls only. Custom and Overlay UI are excluded.
 
 ## Try Community Preview 8
+
+![Community Preview 8 inspection gallery](images/community-preview8.png)
 
 Extract the full ZIP into a new folder. Run `bin/CommunityGallery.exe` without Visual Studio and choose a theme with **1–9** or the arrow keys. Press **T** or click the tolerance setting. A simulated reading of 12.04 mm against a 12.00 mm target passes at ±0.05 mm and fails at ±0.02 mm.
 
