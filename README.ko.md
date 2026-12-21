@@ -1,6 +1,6 @@
 # Industrial UI
 
-[English](README.md) · **한국어** · Windows x64 · 0.1.68-preview.6
+[English](README.md) · **한국어** · Windows x64 · 0.1.68-preview.7
 
 **검증된 MFC 코드는 그대로, 검사 화면은 더 선명하게.**
 
@@ -8,9 +8,48 @@ Industrial UI는 기존 MFC 장비 프로그램의 화면을 단계적으로 현
 
 **AI 개발 에이전트와 함께 쓸 수 있도록 설계했습니다.** Community Preview는 API 목록과 실행 가능한 예제를 제공해, 생성된 코드가 실제 SDK와 맞는지 확인할 수 있습니다.
 
-**[Community Preview 6 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.6/downloads/4DMINE-IndustrialUI-0.1.68-preview.6-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.6-win-x64.zip.sha256)
+**[Community Preview 7 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.7/downloads/4DMINE-IndustrialUI-0.1.68-preview.7-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.7-win-x64.zip.sha256)
 
-![Community Preview 6 검사 갤러리](images/community-preview6.png)
+![Community Preview 7 검사 갤러리](images/community-preview7.png)
+
+## 네이티브 리본과 도킹 창
+
+갤러리에서 **F3**를 누르거나 `bin/NativeWorkspace.exe`를 실행하세요. 리본에서 **Setup**은 검사 설정, **Theme**은 다음 테마, **Menu**는 네이티브 팝업을 엽니다. Stations 창의 제목을 끌어 분리하고 다시 도킹해 보세요.
+
+| 앱 구성 | 사용할 파일 |
+|---|---|
+| 기존 HWND와 CListCtrl 확장 | [MineUI.h](include/MineUI.h), MineUI.lib, MineUI.dll |
+| MFC 네이티브 클래스 확장 | [IndustrialMfc.h](include/IndustrialMfc.h), IndustrialMfc.lib |
+
+[Visual Studio 예제](examples/03_MFC_Native/NativeWorkspace.vcxproj)와 [연동 코드](examples/03_MFC_Native/main.cpp)를 참고하세요. C++ 확장은 Windows x64, Unicode, MSVC v143 Release, 정적 MFC와 /MT 조합용입니다. Visual Studio에서 IndustrialUI.props를 적용하거나 CMake에서 IndustrialUI::Mfc를 링크하세요. 앱도 정적 MFC와 /MT로 빌드합니다. 개발용 헤더에 구현 코드를 포함하지 않습니다.
+
+- 앱의 InitInstance에서 IndustrialMfc::Install을 한 번 호출합니다. MFC 전역 비주얼 관리자를 설정하므로 기존 관리자와 함께 쓸 때는 적용 범위를 확인하세요.
+- NewFrame으로 만든 프레임에서 AddRibbon과 AddPane을 호출합니다. 일반 MFC 리본 탭과 패널에 명령을 추가하고 BindContent로 도킹 창에 자식을 연결합니다. 드래그 표시와 갱신 주기는 DragPolicy로 조절합니다.
+- NewDialog의 초기화 콜백에서 편집창, 콤보, 체크박스, 슬라이더, 진행률, 스크롤바, 로그 목록을 연결합니다. Tree와 Tabs는 트리와 탭을 생성된 리소스에 연결합니다. VirtualGrid는 LVS_OWNERDATA 보고서 목록에 정렬·셀 선택을 제공합니다. 저장형 목록의 편집과 TSV는 아래 C API를 사용하세요.
+- UI 스레드에서 사용합니다. 자식 객체의 수명은 호스트가 관리합니다. 창을 파괴한 뒤 프레임은 DeleteFrame, 대화상자는 delete로 해제합니다. 시스템 제목 표시줄 색상은 Windows의 DWM 지원에 따라 달라집니다.
+
+## MFC Native DataGrid
+
+갤러리에서 **F2**로 MFC 예제를 열고 오른쪽 Value 열을 더블클릭하세요. 표에 포커스가 있으면 **F2**로도 편집합니다. Enter 또는 포커스 이동으로 확정하고 Esc로 취소합니다. **Row mode**는 전체 행을 선택합니다. Shift+클릭 또는 Shift+방향키로 범위를 늘리고 Ctrl+A로 전체 선택, Ctrl+C/V로 복사·붙여넣기합니다. 예제는 모의 데이터이며 검사 위치나 탭을 바꾸면 값이 다시 채워집니다.
+
+기존 CListCtrl에 열과 행을 추가한 다음 UI 스레드에서 다음 코드를 실행하세요. 테마는 선택 사항입니다.
+
+```cpp
+#include <MineUI.h>
+bool EnableMeasurements(CListCtrl& list) {
+    HWND h = list.GetSafeHwnd();
+    if (!MineGridAttachV1(h, 0)) return false;
+    if (MineGridSetEditableV1(h, 1, 1) && MineGridSelectV1(h, 0, 1, 0, 1))
+        return true;
+    MineGridDetachV1(h);
+    return false;
+}
+```
+
+- 유니코드 보고서 형식(LVS_REPORT)의 저장형 텍스트 목록 전용입니다. 가상 목록, 콜백 텍스트, 소유자 그리기, LVS_EDITLABELS는 지원하지 않습니다. SDK는 데이터를 복제해 별도 모델로 관리하지 않습니다. 앱은 기존 목록에서 값을 읽습니다.
+- 열과 행은 0부터 시작합니다. 모든 열은 처음에 읽기 전용입니다. 열 추가·삭제 후 쓰기 권한을 다시 지정하세요. 행 구조 변경·정렬 시 선택을 초기화합니다. MineGridGetSelectionV1으로 기준점과 활성 셀을 읽고 MineGridSetRowModeV1으로 모드를 바꿉니다. MineGridBeginEditV1과 MineGridEndEditV1으로 편집을 제어합니다.
+- MineGridExportV1은 종료 문자를 포함한 UTF-16 길이를 돌려줍니다. MineGridPasteV1은 활성 셀부터, 행 모드에서는 0열부터 직사각형 TSV를 씁니다. 표시 순서와 무관하게 논리 열 번호를 사용합니다. 셀 내 탭·줄바꿈과 따옴표 이스케이프 형식은 지원하지 않습니다. 최대 65,536셀, 1,048,576 UTF-16 단위, 셀당 32,767 단위입니다. 보호 열이나 범위 초과가 있으면 쓰기 전에 거부합니다.
+- 부모 변경이나 DLL 해제 전에 MineGridDetachV1을 호출하세요. 창 파괴 시 자동 해제됩니다. 자체 구현·Overlay DataGrid는 포함하지 않습니다.
 
 ## 내 MFC 프로젝트에 적용하기
 
@@ -31,7 +70,7 @@ if (MineApplyControlThemeV1(edit, 0) && MineGetControlPaletteV1(edit, &colors)) 
 
 일반 CWnd 아래에서도 컨트롤별로 적용할 수 있습니다. 대화상자 테마를 바꾸거나 해제해도 개별 설정은 유지됩니다. 부모 변경이나 DLL 해제 전에 각 컨트롤에 MineDetachControlThemeV1을 호출해 상속 상태 또는 원래 상태로 되돌리세요. 팔레트는 복사됩니다. MineSetControlFontV1에 넘긴 HFONT는 nullptr로 초기화하거나 개별 테마를 해제할 때까지 앱에서 유지하세요. WM_DPICHANGED에서 MineGetWindowDpiV1과 MineScaleDipV1으로 배치를 다시 계산하세요. Community는 기본 네이티브 컨트롤 전용이며 Custom과 Overlay UI는 제외됩니다.
 
-## Preview 6로 직접 검사해 보기
+## Preview 7로 직접 검사해 보기
 
 ZIP 전체를 새 폴더에 풀고 `bin/CommunityGallery.exe`를 실행하세요. Visual Studio 없이 **1~9** 또는 방향키로 테마를 선택하세요. **T**를 누르거나 허용 오차를 클릭하면 모의 측정값 12.04 mm가 기준 12.00 mm에서 ±0.05 mm일 때 PASS, ±0.02 mm일 때 FAIL로 바뀝니다.
 
@@ -39,10 +78,10 @@ ZIP 전체를 새 폴더에 풀고 `bin/CommunityGallery.exe`를 실행하세요
 
 **F1**은 Win32, **F2**는 MFC 예제를 선택한 테마로 엽니다. 명령줄에서도 `bin\MfcTheme.exe --theme=3` 또는 `bin\preview.exe --theme=3`으로 세 번째 테마를 지정할 수 있습니다. 허용 오차는 각 예제에서 따로 설정합니다.
 
-진행률 표시와 슬라이더는 이중 버퍼로 그립니다. C API 12개와 MFC 기본 컨트롤 12종을 제공합니다. Windows x64용 미서명 프리뷰입니다.
+진행률 표시와 슬라이더는 이중 버퍼로 그립니다. C API 22개와 네이티브 MFC C++ 라이브러리을 제공합니다. Windows x64용 미서명 프리뷰입니다.
 
 
-> 아래 이미지는 전체 제품의 개발 화면입니다. Community 갤러리에는 테마와 버튼 색상, 기본 MFC 대화상자 예제가 포함됩니다. 도킹, 그리드, 차트, Vision 기능은 포함되지 않습니다.
+> 아래 이미지는 전체 제품의 개발 화면입니다. Community 갤러리에서 F2로 편집 그리드를, F3으로 리본과 도킹 예제를 열 수 있습니다. 자체 구현 도킹·그리드, 차트, Vision 기능은 포함되지 않습니다.
 
 [![Industrial UI 컴포넌트 갤러리 — 기본 컨트롤, 데이터 그리드, MFC 도킹, 이벤트 로그, 실시간 차트, 히트맵](images/gallery.png)](images/gallery.png)
 
@@ -112,7 +151,7 @@ Industrial UI는 익숙한 Visual C++ 프로젝트 안에서 **기존 컨트롤�
 
 ## 검사 화면 갤러리
 
-Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다. **아래 기능은 전체 제품의 시연 범위이며, Community Preview 6는 테마 조회와 기본 MFC 컨트롤 테마 적용을 지원합니다.**
+Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다. **아래 기능은 전체 제품의 시연 범위이며, Community Preview 7에는 기본 MFC 컨트롤, 리본·도킹과 네이티브 그리드 예제가 포함됩니다.**
 
 ### 공통 툴팁과 F1 도움말 · 개발 화면
 
@@ -120,7 +159,7 @@ Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 �
 
 ![Stop 버튼을 활성화하는 조건이 표시된 툴팁](images/control-help.png)
 
-현재 내부 개발 기능으로 Community Preview 6에는 포함되지 않습니다.
+현재 내부 개발 기능으로 Community Preview 7에는 포함되지 않습니다.
 
 ### 리본 툴팁과 F1 도움말 · 개발 화면
 
@@ -128,7 +167,7 @@ Industrial UI v0.1.68에서 모의 검사 데이터를 표시한 실제 실행 �
 
 ![검사 프로파일과 명령 설명, 단축키를 표시하는 Start 툴팁](images/ribbon-help.png)
 
-Native·Custom·Overlay 리본에서 같은 도움말을 사용합니다. 개발자는 이미지와 직접 그린 콘텐츠를 추가하고 앱의 F1 도움말에 연결할 수 있습니다. Community Preview 6에는 포함되지 않습니다.
+Native·Custom·Overlay 리본에서 같은 도움말을 사용합니다. 개발자는 이미지와 직접 그린 콘텐츠를 추가하고 앱의 F1 도움말에 연결할 수 있습니다. Community Preview 7에는 포함되지 않습니다.
 
 ### 리본 갤러리에서 스타일 미리 보기 · 개발 화면
 
@@ -136,7 +175,7 @@ Native·Custom·Overlay 리본에서 **F6**을 누르거나 **Theme** 옆 화살
 
 ![검사 지도와 프로파일 위에서 Mist 테마를 미리 보는 갤러리](images/ribbon-gallery.png)
 
-개발자는 아이콘, 비트맵 또는 직접 그린 썸네일을 등록할 수 있습니다. 내부 갤러리 기능으로 Community Preview 6에는 포함되지 않습니다.
+개발자는 아이콘, 비트맵 또는 직접 그린 썸네일을 등록할 수 있습니다. 내부 갤러리 기능으로 Community Preview 7에는 포함되지 않습니다.
 
 ### File 메뉴와 Backstage 화면 · 개발 화면
 
@@ -144,7 +183,7 @@ Native·Custom·Overlay 리본 갤러리에서 **File**을 선택하거나 **Alt
 
 ![프로젝트 작업과 최근 파일, 테마, 설정을 제공하는 Backstage 화면](images/ribbon-backstage.png)
 
-프로젝트 파일에는 검사 설정과 화면 위치를 저장하며 영상과 측정 이력은 제외합니다. 개발자는 앱에 필요한 작업 페이지를 추가할 수 있습니다. 내부 갤러리 기능으로 Community Preview 6에는 포함되지 않습니다.
+프로젝트 파일에는 검사 설정과 화면 위치를 저장하며 영상과 측정 이력은 제외합니다. 개발자는 앱에 필요한 작업 페이지를 추가할 수 있습니다. 내부 갤러리 기능으로 Community Preview 7에는 포함되지 않습니다.
 
 ### 반응형 리본 · 개발 화면
 
@@ -152,13 +191,13 @@ Native·Custom·Overlay 리본 갤러리에서 **File**을 선택하거나 **Alt
 
 ![검사와 카메라 설정 옆에 접힌 그룹이 표시된 Custom 리본](images/ribbon-responsive.png)
 
-Native·Custom·Overlay 리본에 그룹별 축소 우선순위를 지정할 수 있습니다. Native의 패널 크기는 MFC가 결정합니다. Custom과 Overlay는 가용 폭과 화면 배율에 맞춰 그룹 단위로 접힙니다. 내부 갤러리 기능으로 Community Preview 6에는 포함되지 않습니다.
+Native·Custom·Overlay 리본에 그룹별 축소 우선순위를 지정할 수 있습니다. Native의 패널 크기는 MFC가 결정합니다. Custom과 Overlay는 가용 폭과 화면 배율에 맞춰 그룹 단위로 접힙니다. 내부 갤러리 기능으로 Community Preview 7에는 포함되지 않습니다.
 
 ### 리본 KeyTips · 개발 화면
 
 Native·Custom·Overlay 리본에서 **Alt**를 눌렀다 놓으면 탭과 빠른 실행의 접근 키가 표시됩니다. 기본 배치에서 **Alt → I → A → S**를 차례로 누르면 모의 검사가 시작되고 **Alt → 2**를 누르면 정지합니다.
 
-방향키와 **Enter**로 탐색하고 **Esc**로 돌아갑니다. **F2**로 현재 프로필의 접근 키를 바꿀 수 있습니다. 내부 갤러리에서 시연하는 기능으로 Community Preview 6에는 포함되지 않습니다.
+방향키와 **Enter**로 탐색하고 **Esc**로 돌아갑니다. **F2**로 현재 프로필의 접근 키를 바꿀 수 있습니다. 내부 갤러리에서 시연하는 기능으로 Community Preview 7에는 포함되지 않습니다.
 
 ![탭 6개와 빠른 실행 명령 4개의 접근 키](images/ribbon-keytips.png)
 
@@ -166,7 +205,7 @@ Native·Custom·Overlay 리본에서 **Alt**를 눌렀다 놓으면 탭과 빠�
 
 Native·Custom·Overlay 리본 갤러리에서 **Ctrl+Shift+P**를 누르고 명령이나 탭·그룹 이름을 입력하세요. 예를 들어 **grid display**를 입력하면 Display 그룹의 Grid를 찾을 수 있습니다. 방향키로 선택하고 **Enter**로 실행하거나 **Esc**로 취소합니다.
 
-현재 배치를 기준으로 검색하며 단축키와 실행 가능 여부를 함께 표시합니다. 내부 갤러리에서 시연하는 기능으로 Community Preview 6 다운로드에는 포함되지 않습니다.
+현재 배치를 기준으로 검색하며 단축키와 실행 가능 여부를 함께 표시합니다. 내부 갤러리에서 시연하는 기능으로 Community Preview 7 다운로드에는 포함되지 않습니다.
 
 ![Inspection 탭의 명령 경로와 단축키를 보여 주는 검색창](images/ribbon-search.png)
 
@@ -176,7 +215,7 @@ Native·Custom·Overlay 리본 갤러리에서 **Ctrl+Shift+P**를 누르고 명
 
 내부 갤러리에서 **F9** 또는 **Settings → Customize**로 편집기를 엽니다. 탭·그룹·명령 순서와 빠른 실행 목록, 시작 탭을 바꿀 수 있습니다. **Apply once**는 현재 창에만 적용합니다. **Save and apply**를 선택하면 다음 실행에도 같은 배치로 열립니다.
 
-Native·Custom·Overlay 리본의 배치를 사용자별로 따로 저장합니다. Overlay는 위치와 불투명도도 복원합니다. 검사 설정과 측정값은 저장하지 않습니다. 편집기는 Community Preview 6 다운로드에 포함되지 않습니다.
+Native·Custom·Overlay 리본의 배치를 사용자별로 따로 저장합니다. Overlay는 위치와 불투명도도 복원합니다. 검사 설정과 측정값은 저장하지 않습니다. 편집기는 Community Preview 7 다운로드에 포함되지 않습니다.
 
 ![탭, 그룹, 명령, 빠른 실행 목록을 조정하는 리본 편집기](images/ribbon-layout.png)
 
@@ -190,7 +229,7 @@ Native·Custom·Overlay 리본의 배치를 사용자별로 따로 저장합니�
 
 모의 높이 지도에서 행을 클릭하면 단면 그래프와 검사 결과가 함께 바뀝니다. **Peak**와 **Valley**로 최고점과 최저점에 커서를 옮길 수 있습니다. Multi 아이콘과 다단 입력 컨트롤을 조합했으며, 창이 좁아지면 남은 명령을 더보기 메뉴로 옮깁니다.
 
-세 리본 갤러리 모두 모의 데이터를 사용하는 내부 개발 화면입니다. Community Preview 6 다운로드에는 포함되지 않습니다.
+세 리본 갤러리 모두 모의 데이터를 사용하는 내부 개발 화면입니다. Community Preview 7 다운로드에는 포함되지 않습니다.
 
 ![자체 리본과 모의 높이 지도, 단면 그래프 및 검사 결과](images/custom-ribbon.png)
 
@@ -237,7 +276,7 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 ```
 
 <a id="themes"></a>
-## Community Preview 6 · 테마 9종
+## Community Preview 7 · 테마 9종
 
 기존 C, C++ 및 MFC 프로젝트에서 테마 색상과 버튼 상태별 색상을 조회할 수 있습니다. 아래 비교표는 각 테마의 실제 강조색, 성공·경고·오류 색상과 기본 버튼 색상을 보여 줍니다.
 
@@ -250,7 +289,7 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 <a id="roadmap"></a>
 ## 개발 로드맵
 
-**현재 다운로드 · Community Preview 6** (`0.1.68-preview.6`, Windows x64). Preview는 내려받을 수 있는 배포판 번호이고 Phase는 개발 단계입니다. 내부 개발 항목은 현재 배포판에 포함되지 않습니다.
+**현재 다운로드 · Community Preview 7** (`0.1.68-preview.7`, Windows x64). Preview는 내려받을 수 있는 배포판 번호이고 Phase는 개발 단계입니다. 내부 개발 항목은 현재 배포판에 포함되지 않습니다.
 
 ### Community 배포 이력
 
@@ -261,7 +300,8 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 | Preview 3 | `0.1.68-preview.3` | TreeView, ListCtrl, TabControl |
 | Preview 4 | `0.1.68-preview.4` | GroupBox, RadioButton, ProgressBar, Slider 추가로 기본 MFC 컨트롤 총 12종 지원 |
 | Preview 5 | `0.1.68-preview.5` | 검사 갤러리, 예제 간 테마 전달, 진행률 표시·슬라이더 이중 버퍼링 |
-| **Preview 6** | `0.1.68-preview.6` | 개별 컨트롤 테마·팔레트·글꼴·DPI, Visual Studio와 CMake 연동 |
+| Preview 6 | `0.1.68-preview.6` | 개별 컨트롤 테마·팔레트·글꼴·DPI, Visual Studio와 CMake 연동 |
+| **Preview 7** | `0.1.68-preview.7` | 네이티브 리본·도킹·MFC 컨트롤 확장, CListCtrl 편집과 TSV |
 
 Preview 5에서는 버튼 상태 조합 576개와 C11·C++14 예제를 검증하고 DLL이 제공하는 함수 5개를 API 색인과 대조했습니다.
 
@@ -276,7 +316,7 @@ Preview 5에서는 버튼 상태 조합 576개와 C11·C++14 예제를 검증하
 | Phase 0.3.4 | Preview 3에서 트리·목록·탭 테마 지원 확대 |
 | Phase 0.3.5 | Preview 4에서 C API 5개를 유지하며 기본 MFC 컨트롤 12종 지원 |
 
-### 내부 개발 · Preview 6 미포함
+### 내부 개발 · Preview 7 미포함
 
 | 상태 | 단계 | 개발 내용 |
 |---|---|---|

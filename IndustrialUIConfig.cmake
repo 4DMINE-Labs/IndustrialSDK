@@ -15,3 +15,10 @@ function(industrial_ui_attach target)
   add_custom_command(TARGET ${target} POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "$<TARGET_FILE:IndustrialUI::Native>" "$<TARGET_FILE_DIR:${target}>" VERBATIM)
 endfunction()
+if(NOT TARGET IndustrialUI::Mfc)
+  add_library(IndustrialUI::Mfc STATIC IMPORTED)
+  set_target_properties(IndustrialUI::Mfc PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_LIST_DIR}/include"
+    INTERFACE_COMPILE_DEFINITIONS "NOMINMAX;UNICODE;_UNICODE"
+    IMPORTED_LOCATION "${CMAKE_CURRENT_LIST_DIR}/lib/IndustrialMfc.lib")
+endif()

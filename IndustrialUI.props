@@ -11,6 +11,11 @@
       <AdditionalDependencies>$(IndustrialUICommunityRoot)lib\MineUI.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(UseOfMfc)' == 'Static' and '$(Configuration)' == 'Release'">
+    <Link>
+      <AdditionalDependencies>$(IndustrialUICommunityRoot)lib\IndustrialMfc.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
   <Target Name="ValidateIndustrialUICommunity" BeforeTargets="PrepareForBuild">
     <Error Condition="'$(Platform)' != 'x64'" Text="Industrial UI Community requires x64." />
   </Target>

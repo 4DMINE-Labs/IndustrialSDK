@@ -43,6 +43,24 @@ MINE_API int MineSetControlFontV1(void* control, void* font);
 /* Return zero on invalid window. Scale nonnegative device-independent pixels. */
 MINE_API uint32_t MineGetWindowDpiV1(void* window);
 MINE_API uint32_t MineScaleDipV1(void* window, uint32_t dip);
+/* Preview 7. Existing Unicode SysListView32 report, stored text, owning UI
+   thread. Logical indices start at zero. All columns start read-only.
+   Shift selection extends from anchor to active cell. Row mode spans all columns. */
+typedef struct MineGridRangeV1 {
+    uint32_t anchorRow, anchorColumn, row, column, rowMode;
+} MineGridRangeV1;
+MINE_API int MineGridAttachV1(void* grid, uint32_t rowMode);
+MINE_API int MineGridDetachV1(void* grid);
+MINE_API int MineGridSetRowModeV1(void* grid, uint32_t rowMode);
+MINE_API int MineGridSetEditableV1(void* grid, uint32_t column, uint32_t editable);
+MINE_API int MineGridSelectV1(void* grid, uint32_t anchorRow, uint32_t anchorColumn, uint32_t row, uint32_t column);
+MINE_API int MineGridGetSelectionV1(void* grid, MineGridRangeV1* out);
+MINE_API int MineGridBeginEditV1(void* grid);
+MINE_API int MineGridEndEditV1(void* grid, uint32_t commit);
+/* Export returns required UTF-16 units including NUL. NULL queries size.
+   Paste starts at the active cell, or column zero in row mode. No growth. */
+MINE_API uint32_t MineGridExportV1(void* grid, wchar_t* buffer, uint32_t capacity);
+MINE_API int MineGridPasteV1(void* grid, const wchar_t* tsv);
 #ifdef __cplusplus
 }
 #endif

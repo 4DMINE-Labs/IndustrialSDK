@@ -3,7 +3,8 @@ Copyright (c) 2026 4DMINE. All rights reserved.
 
 1. Scope
 
-These terms apply to MineUI.h, MineUI.dll, MineUI.lib, CommunityGallery.exe,
+These terms apply to MineUI.h, MineUI.dll, MineUI.lib, IndustrialMfc.h,
+IndustrialMfc.lib, IndustrialUI.props, IndustrialUIConfig.cmake, CommunityGallery.exe,
 the ai directory and the accompanying documentation in the Community Preview
 officially distributed by 4DMINE. The source code and build files in the
 examples directory are governed by examples/LICENSE. If a program built from
@@ -19,7 +20,7 @@ Evaluation excludes sales demonstrations, development under contract,
 customer acceptance testing, production processes and routine business
 operations.
 
-Within the permitted scope, you may copy the API header into your project
+Within the permitted scope, you may copy the API headers into your project
 and link the SDK in local builds. You must retain the copyright notice.
 The rights granted are non-exclusive and non-transferable.
 

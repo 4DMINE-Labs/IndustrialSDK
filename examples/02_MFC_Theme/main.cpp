@@ -114,6 +114,86 @@ class Inspection : public CDialog {
         SendDlgItemMessage(142, WM_PRINTCLIENT, (WPARAM)dc.m_hDC, PRF_CLIENT);
         return dc.GetPixel(1+unit.Height()/2,r.Height()/2)==accent;
     }
+    bool attachGrid() {
+        HWND grid=readings.GetSafeHwnd();
+        return MineGridAttachV1(grid,0) && MineGridSetEditableV1(grid,1,1) &&
+               MineGridSelectV1(grid,0,1,0,1);
+    }
+    bool verifyHighlight(bool wholeRow) {
+        CClientDC screen(&readings);
+        CDC dc;
+        CBitmap bitmap;
+        CRect client, item;
+        MineThemeV1 p{};
+        readings.GetClientRect(&client);
+        if (!MineGetControlPaletteV1(readings.m_hWnd,&p) ||
+            !readings.GetItemRect(0,&item,LVIR_BOUNDS) ||
+            !dc.CreateCompatibleDC(&screen) ||
+            !bitmap.CreateCompatibleBitmap(&screen,client.Width(),client.Height())) return false;
+        auto old=dc.SelectObject(&bitmap);
+        readings.SendMessage(WM_PRINTCLIENT,(WPARAM)dc.m_hDC,PRF_CLIENT);
+        COLORREF accent=RGB(p.accent>>16,p.accent>>8,p.accent);
+        int split=readings.GetColumnWidth(0), y=item.top+3;
+        bool first=dc.GetPixel(split-10,y)==accent;
+        bool second=dc.GetPixel(split+10,y)==accent;
+        dc.SelectObject(old);
+        return first==wholeRow && second;
+    }
+    bool verifyGrid() {
+        HWND grid=readings.GetSafeHwnd();
+        MineGridRangeV1 range{};
+        if (MineGridAttachV1(m_hWnd,0) || MineGridAttachV1(grid,2) || !attachGrid() ||
+            MineGridAttachV1(grid,0) || MineGridSelectV1(grid,0,1,2,1) ||
+            MineGridSetEditableV1(grid,2,1)) return false;
+        if (!verifyHighlight(false) || !MineGridSetRowModeV1(grid,1) ||
+            !verifyHighlight(true) || !MineGridSetRowModeV1(grid,0)) return false;
+        if (!MineGridPasteV1(grid,L"12.05\r\n2.01\r\n") ||
+            readings.GetItemText(1,1)!=L"2.01" || MineGridPasteV1(grid,L"13\t14") ||
+            MineGridPasteV1(grid,L"13\n14\n15") || readings.GetItemText(0,1)!=L"12.05")
+            return false;
+        if (!MineGridSelectV1(grid,1,1,0,1) ||
+            !MineApplyDialogThemeV1(m_hWnd,initial) ||
+            !MineGridGetSelectionV1(grid,&range) || range.anchorRow!=1 || range.row!=0 ||
+            range.column!=1 || range.rowMode) return false;
+        wchar_t text[128]={L'!'};
+        auto units=MineGridExportV1(grid,nullptr,0);
+        if (!units || units>=128 || MineGridExportV1(grid,text,units-1)!=units || text[0]!=L'!' ||
+            MineGridExportV1(grid,text,units)!=units || wcscmp(text,L"12.05\r\n2.01") ||
+            !MineGridSetRowModeV1(grid,1) || !MineGridExportV1(grid,text,128) ||
+            wcscmp(text,L"Diameter\t12.05\r\nDepth\t2.01") ||
+            MineGridPasteV1(grid,L"Change\t3") || !MineGridSetRowModeV1(grid,0)) return false;
+        readings.SendMessage(WM_KEYDOWN,VK_LEFT);
+        if (!MineGridGetSelectionV1(grid,&range) || range.column || MineGridBeginEditV1(grid) ||
+            MineGridPasteV1(grid,L"Change") || readings.GetItemText(0,0)!=L"Diameter") return false;
+        readings.SendMessage(WM_KEYDOWN,VK_RIGHT);
+        readings.SendMessage(WM_KEYDOWN,VK_F2);
+        HWND e=::FindWindowExW(grid,nullptr,L"Edit",nullptr);
+        if (!e || !::SetWindowTextW(e,L"999")) return false;
+        ::SendMessageW(e,WM_KEYDOWN,VK_ESCAPE,0);
+        if (readings.GetItemText(0,1)!=L"12.05" || !MineGridBeginEditV1(grid)) return false;
+        e=::FindWindowExW(grid,nullptr,L"Edit",nullptr);
+        if (!e || !::SetWindowTextW(e,L"12.06")) return false;
+        ::SendMessageW(e,WM_KEYDOWN,VK_RETURN,0);
+        if (readings.GetItemText(0,1)!=L"12.06" || !MineGridSetEditableV1(grid,0,1) ||
+            !MineGridSelectV1(grid,0,0,0,0) || MineGridPasteV1(grid,L"Bad\t7\nShort") ||
+            readings.GetItemText(0,0)!=L"Diameter" ||
+            !MineGridPasteV1(grid,L"\uCE21\uC815\t7\nB\t8") ||
+            readings.GetItemText(0,0)!=L"\uCE21\uC815" || readings.GetItemText(1,1)!=L"8")
+            return false;
+        if (!MineGridBeginEditV1(grid) || !MineGridSetEditableV1(grid,0,0) ||
+            ::FindWindowExW(grid,nullptr,L"Edit",nullptr)) return false;
+        if (!MineGridSelectV1(grid,0,1,0,1) || !MineGridBeginEditV1(grid)) return false;
+        e=::FindWindowExW(grid,nullptr,L"Edit",nullptr);
+        if (!e || !::SetWindowTextW(e,L"9.8")) return false;
+        readings.SetColumnWidth(1,readings.GetColumnWidth(1)-5);
+        if (::IsWindow(e) || readings.GetItemText(0,1)!=L"9.8") return false;
+        readings.SendMessage(WM_KEYDOWN,VK_NEXT);
+        if (!MineGridGetSelectionV1(grid,&range) || range.row!=1) return false;
+        readings.DeleteItem(1);
+        if (MineGridGetSelectionV1(grid,&range) || !MineGridDetachV1(grid) ||
+            MineGridDetachV1(grid) || readings.GetItemText(0,1)!=L"9.8") return false;
+        return attachGrid(); // verify automatic cleanup on dialog destruction
+    }
     bool verifyOverrides() {
         HWND dialog=GetSafeHwnd();
         HWND edit=GetDlgItem(113)->GetSafeHwnd();
@@ -246,7 +326,8 @@ class Inspection : public CDialog {
         font.CreatePointFont(160, L"Segoe UI");
         GetDlgItem(111)->SetFont(&font);
         if (!MineApplyDialogThemeV1(GetSafeHwnd(), initial)) { EndDialog(-1); return TRUE; }
-        if (test) EndDialog(SendDlgItemMessage(115,CB_GETCURSEL)==initial && verify() ? IDOK : -1);
+        if (test) EndDialog(SendDlgItemMessage(115,CB_GETCURSEL)==initial && verify() && verifyGrid() ? IDOK : -1);
+        else if (!attachGrid()) EndDialog(-1);
         return TRUE;
     }
     void OnOK() override {
@@ -273,6 +354,10 @@ class Inspection : public CDialog {
     BOOL OnCommand(WPARAM w, LPARAM l) override {
         if ((LOWORD(w)==141 || LOWORD(w)==142) && HIWORD(w)==BN_CLICKED) {
             updateCycle();
+            return TRUE;
+        }
+        if (LOWORD(w)==146 && HIWORD(w)==BN_CLICKED) {
+            MineGridSetRowModeV1(readings.m_hWnd,IsDlgButtonChecked(146)==BST_CHECKED);
             return TRUE;
         }
         if (LOWORD(w) == 115 && HIWORD(w) == CBN_SELCHANGE) {

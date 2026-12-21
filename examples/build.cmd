@@ -19,6 +19,12 @@ if errorlevel 1 exit /b 1
 cl /nologo /std:c++14 /EHsc /MT /DUNICODE /D_UNICODE /DNOMINMAX /I..\include 02_MFC_Theme\main.cpp dialog.res ..\lib\MineUI.lib /Fe:..\bin\MfcTheme.exe /link /MANIFEST:EMBED /SUBSYSTEM:WINDOWS /ENTRY:wWinMainCRTStartup
 if errorlevel 1 exit /b 1
 ..\bin\MfcTheme.exe --test
+if errorlevel 1 exit /b 1
+rc /nologo /fo native.res 03_MFC_Native\native.rc
+if errorlevel 1 exit /b 1
+cl /nologo /std:c++14 /EHsc /MT /DUNICODE /D_UNICODE /DNOMINMAX /I..\include 03_MFC_Native\main.cpp native.res ..\lib\IndustrialMfc.lib /Fe:..\bin\NativeWorkspace.exe /link /MANIFEST:EMBED /SUBSYSTEM:WINDOWS /ENTRY:wWinMainCRTStartup
+if errorlevel 1 exit /b 1
+..\bin\NativeWorkspace.exe --test
 exit /b %errorlevel%
 :tools
 echo Open an x64 Visual Studio Native Tools prompt to build these examples.
