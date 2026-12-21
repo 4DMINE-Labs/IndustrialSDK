@@ -4,7 +4,12 @@
 #pragma comment(linker, "/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'\"")
 
 namespace sdk=IndustrialMfc;
-class NativeApp final : public CWinApp {
+#ifdef INDUSTRIAL_USE_WINAPPEX
+using AppBase=CWinAppEx;
+#else
+using AppBase=CWinApp;
+#endif
+class NativeApp final : public AppBase {
     std::unique_ptr<CFrameWndEx,decltype(&sdk::DeleteFrame)> frame{nullptr,sdk::DeleteFrame};
     CEdit content;
     CStatic center;
@@ -89,7 +94,7 @@ class NativeApp final : public CWinApp {
         return sdk::Scrollbars(content.m_hWnd,theme);
     }
     BOOL InitInstance() override {
-        CWinApp::InitInstance();
+        AppBase::InitInstance();
         INITCOMMONCONTROLSEX init{sizeof(init),ICC_WIN95_CLASSES};
         CString args=CString(m_lpCmdLine).Trim();
         test=args==L"--test";
@@ -100,7 +105,8 @@ class NativeApp final : public CWinApp {
             frame->SendMessage(WM_COMMAND,302);
             frame->SendMessage(WM_COMMAND,301);
             status=verified && theme==1 && sdk::Scrollbars(content.m_hWnd,theme,false)?0:2;
-            frame->DestroyWindow();
+            frame->SendMessage(WM_CLOSE);
+            if(frame->GetSafeHwnd()) status=3;
             return FALSE;
         }
         frame->ShowWindow(SW_SHOW);
@@ -110,7 +116,7 @@ class NativeApp final : public CWinApp {
     int ExitInstance() override {
         if(frame && frame->GetSafeHwnd()) frame->DestroyWindow();
         m_pMainWnd=nullptr; frame.reset();
-        CWinApp::ExitInstance();
+        AppBase::ExitInstance();
         return status;
     }
 } app;

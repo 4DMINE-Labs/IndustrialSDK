@@ -1,4 +1,4 @@
-Industrial UI Community Preview 7 | Windows x64
+Industrial UI Community Preview 8 | Windows x64
 
 This package includes 4DMINE's own theme code, the public API and
 MIT-licensed examples. Portions of the Microsoft Visual C++ runtime are

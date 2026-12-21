@@ -1,16 +1,16 @@
 # Industrial UI
 
-**English** · [한국어](README.ko.md) · Community Preview 7 · 0.1.68-preview.7 · Windows x64
+**English** · [한국어](README.ko.md) · Community Preview 8 · 0.1.68-preview.8 · Windows x64
 
 **Modernize an MFC inspection screen while keeping the dialog resources and machine-control code you already use.** Apply a palette to a standard dialog, push buttons, edit fields, drop-down lists, checkboxes, trees, lists, tabs, group boxes, radio buttons, progress bars and sliders through the same C API.
 
-**[Download Community Preview 7 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.7/downloads/4DMINE-IndustrialUI-0.1.68-preview.7-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.7-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
+**[Download Community Preview 8 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.8/downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip.sha256) · [MFC sample](examples/02_MFC_Theme/main.cpp) · [Roadmap](#roadmap)
 
-![Community Preview 7 inspection gallery](images/community-preview7.png)
+![Community Preview 8 inspection gallery](images/community-preview8.png)
 
 ## Native MFC ribbon and docking
 
-> **Compatibility** · Use the F3 workspace with `CWinApp` as shown in the example. A test application using `CWinAppEx` terminated during frame creation. That configuration is unsupported. Validate in a separate project before integration.
+> **Compatibility** · Both `CWinApp` and `CWinAppEx` are supported. When the registry key or profile name is missing, the frame skips workspace restore and save. Configured apps retain MFC behavior. **Replace `lib/IndustrialMfc.lib`, clean, rebuild and relink your app.** Replacing the DLL alone will not apply this fix. Build both `NativeWorkspace` and `NativeWorkspaceEx` with CMake using `-DMINE_MFC=ON`.
 
 Press **F3** in the gallery or run `bin/NativeWorkspace.exe`. Choose **Setup** for inspection settings, **Theme** to change the palette, or **Menu** for a native popup. Drag the Stations caption to float or dock the pane.
 
@@ -68,7 +68,7 @@ if (MineApplyControlThemeV1(edit, 0) && MineGetControlPaletteV1(edit, &colors)) 
 
 Individual overrides also work under a regular CWnd. They survive dialog theme changes and removal. Call MineDetachControlThemeV1 on each override to restore inherited or original drawing before reparenting or unloading. The DLL copies the palette. MineSetControlFontV1 borrows an HFONT until reset with nullptr or detachment. Keep the font alive. Use MineGetWindowDpiV1 and MineScaleDipV1 to size your layout again on WM_DPICHANGED. Community covers native controls only. Custom and Overlay UI are excluded.
 
-## Try Community Preview 7
+## Try Community Preview 8
 
 Extract the full ZIP into a new folder. Run `bin/CommunityGallery.exe` without Visual Studio and choose a theme with **1–9** or the arrow keys. Press **T** or click the tolerance setting. A simulated reading of 12.04 mm against a 12.00 mm target passes at ±0.05 mm and fails at ±0.02 mm.
 
@@ -154,7 +154,7 @@ Hover over **Stop** before starting an inspection to see why the button is disab
 
 ![Disabled Stop button with the condition for enabling it](images/control-help.png)
 
-This feature is under internal development and is outside Community Preview 7.
+This feature is under internal development and is outside Community Preview 8.
 
 ### Ribbon tooltips and F1 help · Development preview
 
@@ -162,7 +162,7 @@ Hover over **Start** to see the selected scan profile and its keyboard shortcut.
 
 ![Start tooltip with a scan profile, command description and shortcut](images/ribbon-help.png)
 
-Native, custom and overlay ribbon demos share the same help content. Hosts can provide images, custom drawings and their own F1 handler. This feature is outside the Community Preview 7 download.
+Native, custom and overlay ribbon demos share the same help content. Hosts can provide images, custom drawings and their own F1 handler. This feature is outside the Community Preview 8 download.
 
 ### Preview styles in the ribbon gallery · Development preview
 
@@ -170,7 +170,7 @@ Press **F6** or use the arrow beside **Theme** in the native, custom or overlay 
 
 ![Mist theme preview over the inspection map and profile](images/ribbon-gallery.png)
 
-The host can supply icons, bitmap thumbnails or custom drawing callbacks. This internal gallery feature is outside the Community Preview 7 download.
+The host can supply icons, bitmap thumbnails or custom drawing callbacks. This internal gallery feature is outside the Community Preview 8 download.
 
 ### File menu and Backstage view · Development preview
 
@@ -178,7 +178,7 @@ Choose **File** or press **Alt+F** in the native, custom or overlay ribbon galle
 
 ![Backstage view with project actions, recent files, appearance and settings](images/ribbon-backstage.png)
 
-Project files store inspection settings and the view position. Images and measurement history stay out of the file. Hosts can register their own action pages. This internal gallery feature is outside the Community Preview 7 download.
+Project files store inspection settings and the view position. Images and measurement history stay out of the file. Hosts can register their own action pages. This internal gallery feature is outside the Community Preview 8 download.
 
 ### Responsive ribbons · Development preview
 
@@ -186,13 +186,13 @@ Narrow the inspection window and watch the processing tools fold into a group bu
 
 ![Custom ribbon with acquisition and camera controls beside collapsed groups](images/ribbon-responsive.png)
 
-The host sets group priorities across native, custom and overlay ribbons. MFC handles native panel sizing. Custom and overlay ribbons use the available width and display scale to fit whole groups. This internal preview is outside the Community Preview 7 download.
+The host sets group priorities across native, custom and overlay ribbons. MFC handles native panel sizing. Custom and overlay ribbons use the available width and display scale to fit whole groups. This internal preview is outside the Community Preview 8 download.
 
 ### Ribbon KeyTips · Development preview
 
 Tap **Alt** to see the keys for tabs and Quick Access in the native, custom and overlay galleries. In the default layout, press **Alt → I → A → S** in sequence to start a simulated inspection. Press **Alt → 2** to stop it.
 
-Use the arrow keys and **Enter** to navigate, **Esc** to go back, or **F2** to change a key for the current profile. The internal galleries include this feature. Community Preview 7 does not include it.
+Use the arrow keys and **Enter** to navigate, **Esc** to go back, or **F2** to change a key for the current profile. The internal galleries include this feature. Community Preview 8 does not include it.
 
 ![Ribbon KeyTips for six tabs and four Quick Access commands](images/ribbon-keytips.png)
 
@@ -200,7 +200,7 @@ Use the arrow keys and **Enter** to navigate, **Esc** to go back, or **F2** to c
 
 Press **Ctrl+Shift+P** in the native, custom or overlay ribbon gallery. Type a command, tab or group name. For example, try **grid display** to find Grid in the Display group. Use the arrow keys and **Enter** to run it, or **Esc** to cancel.
 
-Search follows your current layout and shows shortcuts and unavailable actions. This feature is in the internal galleries and is outside the Community Preview 7 download.
+Search follows your current layout and shows shortcuts and unavailable actions. This feature is in the internal galleries and is outside the Community Preview 8 download.
 
 ![Search results for Inspection with command paths and keyboard shortcuts](images/ribbon-search.png)
 
@@ -210,7 +210,7 @@ Create a tab for setup and another for inspection. Drag groups onto tabs, move c
 
 In the internal galleries, press **F9** or choose **Settings → Customize** to reorder tabs, groups and commands, pin shortcuts to Quick Access, and choose the opening tab. **Apply once** changes the current window. **Save and apply** restores the layout the next time you open that gallery.
 
-Native, custom and overlay ribbons keep separate per-user layouts. The overlay also remembers its position and opacity. Inspection settings and measurements stay out of these files. This editor is outside the Community Preview 7 download.
+Native, custom and overlay ribbons keep separate per-user layouts. The overlay also remembers its position and opacity. Inspection settings and measurements stay out of these files. This editor is outside the Community Preview 8 download.
 
 ![Ribbon editor with tabs, groups, commands and Quick Access lists](images/ribbon-layout.png)
 
@@ -224,7 +224,7 @@ Move the ribbon over the simulated height map without resizing the scan. Drag th
 
 Click a row in the simulated height map to see its profile and inspection result. **Peak** and **Valley** move the cursor to the highest and lowest samples. The custom ribbon combines Multi icons with compact control groups and moves extra commands into an overflow menu when space is limited.
 
-All three ribbon galleries use simulated data. The ribbon galleries are internal previews and are outside the Community Preview 7 download.
+All three ribbon galleries use simulated data. The ribbon galleries are internal previews and are outside the Community Preview 8 download.
 
 ![Custom ribbon with a simulated height map, line profile and inspection result](images/custom-ribbon.png)
 
@@ -244,7 +244,7 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 
 ## Roadmap
 
-**Current download · Community Preview 7** (`0.1.68-preview.7`, Windows x64). Preview numbers identify downloadable builds. Phase numbers track development milestones. An internal milestone does not add features to the current download.
+**Current download · Community Preview 8** (`0.1.68-preview.8`, Windows x64). Preview numbers identify downloadable builds. Phase numbers track development milestones. An internal milestone does not add features to the current download.
 
 ### Community releases
 
@@ -256,7 +256,8 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 | Preview 4 | `0.1.68-preview.4` | GroupBox, RadioButton, ProgressBar and Slider, bringing the total to 12 MFC controls |
 | Preview 5 | `0.1.68-preview.5` | Interactive inspection gallery, theme handoff to both samples, double-buffered progress bars and sliders |
 | Preview 6 | `0.1.68-preview.6` | Per-control palettes, fonts, DPI, Visual Studio and CMake integration |
-| **Preview 7** | `0.1.68-preview.7` | Native MFC ribbon, docking, control extensions and editable report lists |
+| Preview 7 | `0.1.68-preview.7` | Native MFC ribbon, docking, control extensions and editable report lists |
+| **Preview 8** | `0.1.68-preview.8` | CWinAppEx frame startup and shutdown fix |
 
 Preview 5 checks cover 576 button state combinations, C11 and C++14 examples, and the five exported DLL functions against the API index.
 
@@ -271,7 +272,7 @@ Preview 5 checks cover 576 button state combinations, C11 and C++14 examples, an
 | Phase 0.3.4 | Extend native tree, list and tab theming in Preview 3 |
 | Phase 0.3.5 | Expand to 12 MFC controls in Preview 4 with the same five functions |
 
-### Internal development · Not included in Preview 7
+### Internal development · Not included in Preview 8
 
 | Stage | Scope |
 |---|---|
