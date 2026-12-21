@@ -2,6 +2,7 @@
 #define UNICODE
 #include <windows.h>
 #include <stdio.h>
+#include <string.h>
 #include "MineUI.h"
 
 static uint32_t current;
@@ -65,6 +66,13 @@ int main(int argc, char** argv) {
         if (!MineGetThemeV1(i,&t) || !t.name[0] || t.window == t.text) return 2;
         for (f=0; f<64; ++f)
             if (!MineGetButtonV1(i,f,&b) || (b.fill|b.ink|b.border)>0xffffffu) return 3;
+    }
+    if (argc >= 2 && !strncmp(argv[1],"--theme=",8)) {
+        if (strlen(argv[1])!=9 || argv[1][8]<'1' || argv[1][8]>'9') return 6;
+        current=(uint32_t)(argv[1][8]-'1');
+        if (current>=n) return 6;
+        if (argc==3 && !lstrcmpA(argv[2],"--test")) printf("Theme %u\n",current+1);
+        --argc; ++argv;
     }
     if (argc == 2 && !lstrcmpA(argv[1],"--test")) {
         printf("%u themes, %u button combinations OK\n", n, n*64);

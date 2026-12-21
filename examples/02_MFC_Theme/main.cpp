@@ -198,12 +198,12 @@ class Inspection : public CDialog {
             if (!MineGetThemeV1(i, &p)) { EndDialog(-1); return TRUE; }
             SendDlgItemMessage(115, CB_ADDSTRING, 0, (LPARAM)p.name);
         }
-        SendDlgItemMessage(115, CB_SETCURSEL, 0);
+        SendDlgItemMessage(115, CB_SETCURSEL, initial);
         SetDlgItemText(113, L"12.04");
         font.CreatePointFont(160, L"Segoe UI");
         GetDlgItem(111)->SetFont(&font);
-        if (!MineApplyDialogThemeV1(GetSafeHwnd(), 0)) { EndDialog(-1); return TRUE; }
-        if (test) EndDialog(verify() ? IDOK : -1);
+        if (!MineApplyDialogThemeV1(GetSafeHwnd(), initial)) { EndDialog(-1); return TRUE; }
+        if (test) EndDialog(SendDlgItemMessage(115,CB_GETCURSEL)==initial && verify() ? IDOK : -1);
         return TRUE;
     }
     void OnOK() override {
@@ -233,7 +233,8 @@ class Inspection : public CDialog {
     }
 public:
     bool test;
-    explicit Inspection(bool testing) : CDialog(101), test(testing) {}
+    const uint32_t initial;
+    Inspection(bool testing,uint32_t theme) : CDialog(101), test(testing), initial(theme) {}
 };
 
 class InspectionApp : public CWinApp {
@@ -243,7 +244,15 @@ class InspectionApp : public CWinApp {
         INITCOMMONCONTROLSEX controls{sizeof(controls), ICC_TREEVIEW_CLASSES | ICC_LISTVIEW_CLASSES |
                                      ICC_TAB_CLASSES | ICC_PROGRESS_CLASS | ICC_BAR_CLASSES};
         if (!InitCommonControlsEx(&controls)) return FALSE;
-        Inspection dialog(CString(m_lpCmdLine).Trim() == L"--test");
+        CString args=CString(m_lpCmdLine).Trim();
+        uint32_t theme=0;
+        if (args.Left(8)==L"--theme=") {
+            if (args.GetLength()<9 || args[8]<L'1' || args[8]>L'9' ||
+                (args.GetLength()>9 && args[9]!=L' ')) return FALSE;
+            theme=uint32_t(args[8]-L'1');
+            args=args.Mid(9).Trim();
+        }
+        Inspection dialog(args==L"--test",theme);
         m_pMainWnd = &dialog;
         auto result = dialog.DoModal();
         m_pMainWnd = nullptr;
