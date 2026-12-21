@@ -1,4 +1,4 @@
-# Industrial UI · C++ MFC UI SDK
+# Industrial UI · Modern MFC UI SDK for C++
 
 **English** · [한국어](README.ko.md) · Community Preview 8 · 0.1.68-preview.8 · Windows x64
 
