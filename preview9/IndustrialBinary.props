@@ -1,0 +1,12 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
+    <ClCompile><AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+    <Link><AdditionalDependencies>$(MSBuildThisFileDirectory)lib\IndustrialRuntime.lib;$(MSBuildThisFileDirectory)lib\IndustrialUI_C.lib;$(MSBuildThisFileDirectory)lib\IndustrialQuality.lib;$(MSBuildThisFileDirectory)lib\IndustrialVision2D.lib;$(MSBuildThisFileDirectory)lib\IndustrialControls.lib;$(MSBuildThisFileDirectory)lib\IndustrialPlots.lib;$(MSBuildThisFileDirectory)lib\IndustrialFiles.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <IndustrialBinaryFile Include="$(MSBuildThisFileDirectory)bin\IndustrialRuntime.dll;$(MSBuildThisFileDirectory)bin\IndustrialVision2D.dll;$(MSBuildThisFileDirectory)bin\IndustrialControls.dll;$(MSBuildThisFileDirectory)bin\IndustrialPlots.dll;$(MSBuildThisFileDirectory)bin\IndustrialFiles.dll;$(MSBuildThisFileDirectory)bin\IndustrialQuality.dll;$(MSBuildThisFileDirectory)bin\IndustrialUI_C.dll"/>
+  </ItemGroup>
+  <Target Name="DeployIndustrialBinary" AfterTargets="Build" Condition="'$(Platform)'=='x64'">
+    <Copy SourceFiles="@(IndustrialBinaryFile)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

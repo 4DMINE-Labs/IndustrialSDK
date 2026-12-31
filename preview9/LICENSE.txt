@@ -1,0 +1,39 @@
+4DMINE Industrial SDK Community Preview 9 | Terms of Use v0.1
+Copyright (c) 2026 4DMINE. All rights reserved.
+
+1. Scope
+
+These terms cover the SDK headers, libraries, executables, synthetic model
+fixtures, integration files and documentation in this package. Source and
+build files under example/ are licensed under example/LICENSE. SDK components
+used by those examples remain subject to these terms.
+
+2. Free Use
+
+Individuals may copy, install, compile and run the SDK for non-commercial
+learning, research and hobby development. Companies and institutions may
+perform the same activities solely for internal technical evaluation to
+assess adoption and for prototype validation in non-production environments.
+Evaluation excludes sales demonstrations, development under contract,
+customer acceptance testing, production processes and routine business
+operations.
+
+Within the permitted scope, you may copy the API headers into your project
+and link the SDK in local builds. You must retain the copyright notice.
+The rights granted are non-exclusive and non-transferable.
+
+3. Separate Agreement
+
+You must obtain separate written permission in advance for commercial
+product development, internal operational use, delivery to customers,
+deployment on equipment or provision of SDK files to third parties.
+Public availability for download does not grant permission to distribute
+copies of the SDK on other sites or in other repositories. You may share
+the official download link.
+
+4. Limitations
+
+The preview is intended for evaluation. Features and compatibility may
+change. No commitment is made to provide separate maintenance, free upgrades
+or support for production environments. Statutory rights and the separate
+terms applicable to third-party components remain unaffected.
