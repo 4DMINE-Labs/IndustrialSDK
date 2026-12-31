@@ -1,8 +1,8 @@
-# Industrial UI · Modern MFC UI SDK for C++
+# Industrial SDK · Modern MFC and machine vision for C++
 
 **English** · [한국어](README.ko.md) · Community Preview 8 · 0.1.68-preview.8 · Windows x64
 
-Add dark themes to existing MFC dialogs, turn a Win32 `CListCtrl` into an editable DataGrid, or build an inspection workspace with native MFC ribbon and docking panes. Keep your dialog resources and machine-control code.
+Build an inspection screen on Windows with the MFC project you already have. **Community Preview 8** adds dark themes, editable lists, ribbon commands and docking panes while keeping your dialog resources and machine-control code.
 
 **[Download Community Preview 8 for Windows x64](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.8/downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip)** · [SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip.sha256)
 
@@ -19,6 +19,21 @@ Add dark themes to existing MFC dialogs, turn a Win32 `CListCtrl` into an editab
 ![Industrial UI gallery changing themes and tolerance for a simulated 12.04 mm measurement](images/mfc-ui-themes.gif)
 
 The reading stays at 12.04 mm. Tightening the tolerance around a 12.00 mm target from ±0.05 mm to ±0.02 mm changes the result from pass to fail.
+
+## Preview 9 · In preparation
+
+The next package brings six modules into a single Windows x64 gallery. Follow a simulated part from image input to a result on screen, then build the same steps from C and C++ examples. **Preview 8 remains the current download.** The features below are being tested separately.
+
+| Module | What to try in Preview 9 |
+|---|---|
+| Core | Advance a simulated inspection sequence and check timeouts |
+| Vision | Threshold a grayscale image, find connected regions and inspect edges |
+| Viewer | Measure a 2D line profile or pick a point on a 3D mesh |
+| Compute | Prepare tensors and compare CPU and Direct3D calculations |
+| AI | Run detection and segmentation with synthetic ONNX test models |
+| UI | Edit results in a grid, plot measurements and draw overlays |
+
+The candidate includes API headers, libraries, an offline gallery and CMake examples. The ONNX fixtures exercise the interface. Production inspection requires a model validated on your own images. Keep Preview 8 and the upcoming SDK in separate directories.
 
 ## Native MFC ribbon and docking
 
@@ -259,6 +274,8 @@ The native MFC gallery uses the same six tabs, Multi icons and nine themes. Sele
 ## Roadmap
 
 **Current download · Community Preview 8** (`0.1.68-preview.8`, Windows x64). Preview numbers identify downloadable builds. Phase numbers track development milestones. An internal milestone does not add features to the current download.
+
+See the [Preview 9 module plan](#preview-9--in-preparation).
 
 ### Community releases
 

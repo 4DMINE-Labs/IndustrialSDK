@@ -1,8 +1,8 @@
-# Industrial UI · C++용 Modern MFC UI SDK
+# Industrial SDK · C++용 Modern MFC와 머신 비전
 
 [English](README.md) · **한국어** · Windows x64 · 0.1.68-preview.8
 
-기존 MFC 대화상자와 장비 제어 코드를 유지하면서 Windows 검사 화면에 다크 테마를 적용하세요. 기존 `CListCtrl`에 셀 편집을 추가하거나, 네이티브 리본과 도킹 창으로 작업 공간을 구성할 수 있습니다.
+기존 MFC 프로젝트에서 검사 화면을 개선해 보세요. **Community Preview 8**로 대화상자 리소스와 장비 제어 코드를 유지하면서 다크 테마, 셀 편집, 리본 메뉴와 도킹 창을 적용할 수 있습니다.
 
 **[Community Preview 8 다운로드 · Windows x64 ZIP](https://raw.githubusercontent.com/4DMINE-Labs/IndustrialSDK/v0.1.68-preview.8/downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip)**　·　[SHA-256](downloads/4DMINE-IndustrialUI-0.1.68-preview.8-win-x64.zip.sha256)
 
@@ -19,6 +19,21 @@
 ![산업용 검사 갤러리에서 테마와 허용오차에 따라 12.04 mm 판정이 변하는 모습](images/mfc-ui-themes.gif)
 
 시뮬레이션 측정값은 12.04 mm로 같습니다. 기준값 12.00 mm에서 허용오차를 ±0.05 mm에서 ±0.02 mm로 좁히면 판정이 바뀝니다.
+
+## Preview 9 · 배포 준비 중
+
+가상 부품의 영상을 읽고 검사 결과를 표시하는 과정을 Windows x64 갤러리에서 살펴보고 C와 C++ 예제로 직접 구현할 수 있도록 준비하고 있습니다. **현재 다운로드는 Preview 8입니다.** 아래 기능은 별도 패키지에서 검증하고 있습니다.
+
+| 모듈 | Preview 9에서 체험할 기능 |
+|---|---|
+| Core | 가상 검사 시퀀스 실행과 시간 초과 확인 |
+| Vision | 흑백 영상 이진화, 연결 영역 분석, 에지 확인 |
+| Viewer | 2D 라인 프로파일 측정과 3D 메시 위치 선택 |
+| Compute | 텐서 전처리와 CPU·Direct3D 연산 비교 |
+| AI | 합성 ONNX 모델을 이용한 객체 검출과 영상 분할 |
+| UI | 표 편집, 측정값 차트, 영상 위에 오버레이 표시 |
+
+후보 패키지에는 API 헤더, 라이브러리, 오프라인 갤러리와 CMake 예제가 들어 있습니다. ONNX 예제 모델은 입출력 확인용입니다. 실제 검사에는 현장 영상으로 검증한 모델이 필요합니다. 기존 Preview 8과 새 SDK는 별도 폴더에서 사용하세요.
 
 ## 네이티브 리본과 도킹 창
 
@@ -302,6 +317,8 @@ Windows x64에서 검증한 C++14 예제는 첫 테마의 강조색을 읽고, �
 ## 개발 로드맵
 
 **현재 다운로드 · Community Preview 8** (`0.1.68-preview.8`, Windows x64). Preview는 내려받을 수 있는 배포판 번호이고 Phase는 개발 단계입니다. 내부 개발 항목은 현재 배포판에 포함되지 않습니다.
+
+[Preview 9 모듈별 계획](#preview-9--배포-준비-중)을 확인하세요.
 
 ### Community 배포 이력
 
